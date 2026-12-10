@@ -56,6 +56,9 @@
     ],
     "transformIgnorePatterns": [
       "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|expo-router|@solana-mobile/.*|bs58|base-x|@noble/.*|@solana/.*|@wallet-standard/.*)"
+    ],
+    "setupFiles": [
+      "<rootDir>/jest/setup.ts"
     ]
   }
 }

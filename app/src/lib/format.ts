@@ -27,6 +27,8 @@ function formatTiny(abs: number): string {
   return s.replace(/0+$/, '');
 }
 
+const stripZeros = (s: string) => (s.includes('.') ? s.replace(/0+$/, '').replace(/\.$/, '') : s);
+
 export function compactNumber(v: number): string {
   const abs = Math.abs(v);
   const units: [number, string][] = [
@@ -38,7 +40,8 @@ export function compactNumber(v: number): string {
   for (const [n, u] of units) {
     if (abs >= n) {
       const x = v / n;
-      return (Math.abs(x) >= 100 ? x.toFixed(0) : Math.abs(x) >= 10 ? x.toFixed(1) : x.toFixed(2)).replace(/\.?0+$/, '') + u;
+      const fixed = Math.abs(x) >= 100 ? x.toFixed(0) : Math.abs(x) >= 10 ? x.toFixed(1) : x.toFixed(2);
+      return stripZeros(fixed) + u;
     }
   }
   return nf({ maximumFractionDigits: 2 }).format(v);
