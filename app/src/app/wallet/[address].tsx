@@ -118,6 +118,9 @@ function Header({
   const [sharing, setSharing] = useState(false);
   const cardRef = useRef<HostInstance>(null);
   const s = data.summary;
+  // Tiny exposure (< $1 or < 5% of the wallet) shouldn't scream red on an A-grade wallet.
+  const riskShare = s.totalUsd > 0 ? s.riskyUsd / s.totalUsd : 0;
+  const riskColor = s.riskyUsd <= 0 ? colors.safe : s.riskyUsd < 1 || riskShare < 0.05 ? colors.caution : colors.danger;
   const gc = gradeColor(data.grade);
   const isMine = !!session && session.address === data.address;
   const holdsSkr = data.tokens.some((x) => x.mint === SKR_MINT);
@@ -178,10 +181,10 @@ function Header({
           <View style={styles.scoreRow}>
             <ScoreRing score={data.score} color={gc} center={data.grade ?? '?'} caption={data.score != null ? `${data.score}/100` : '—'} />
             <View style={{ flex: 1, gap: 4 }}>
-              <T variant="monoBig" latin color={s.riskyUsd > 0 ? colors.danger : colors.safe} adjustsFontSizeToFit numberOfLines={1}>
+              <T variant="monoBig" latin color={riskColor} adjustsFontSizeToFit numberOfLines={1}>
                 {formatUsd(s.riskyUsd, { compact: true })}
               </T>
-              <T variant="h2" color={s.riskyUsd > 0 ? colors.danger : colors.safe}>
+              <T variant="h2" color={riskColor}>
                 {t('scan.atRisk')}
               </T>
               <T variant="small">

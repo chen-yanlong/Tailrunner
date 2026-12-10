@@ -22,8 +22,8 @@ export const APP_IDENTITY = {
 export const SOLANA_CHAIN = 'solana:mainnet' as const;
 
 export const LINKS = {
-  terms: 'https://tailrunner.xyz/terms',
-  privacy: 'https://tailrunner.xyz/privacy',
+  terms: 'https://github.com/chen-yanlong/tailrunner/blob/main/docs/terms.md',
+  privacy: 'https://github.com/chen-yanlong/tailrunner/blob/main/docs/privacy.md',
   source: 'https://github.com/tailrunner/tailrunner',
   coingecko: 'https://www.coingecko.com/en/api',
   geckoTerminalToken: (mint: string) => `https://www.geckoterminal.com/solana/tokens/${mint}`,

@@ -16,6 +16,7 @@ export const TokenRow = React.memo(function TokenRow({ token, onPress }: { token
   const symbol = token.symbol ?? shortAddress(token.mint);
   return (
     <Pressable
+      testID={`token-row-${token.mint}`}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${symbol}, ${t(`level.${token.level}`)}${top ? ', ' + t(`flagShort.${top}`) : ''}`}

@@ -9,11 +9,11 @@ name: TAILRUNNER demo
 env:
   SEL_DEMO_BUTTON: "(Try demo wallet|試用示範錢包)"
   # Something that only appears once the wallet health result is rendered (grade / risk summary)
-  SEL_RESULT_READY: "(.*Grade.*|.*評分.*|.*At risk.*|.*風險金額.*)"
+  SEL_RESULT_READY: "(.*at risk.*|.*有風險.*|.*錢包健診.*|.*Wallet.*)"
   # A token row in the result list (testID prefix on each row, e.g. testID={`token-row-${mint}`})
   SEL_TOKEN_ROW_ID: "token-row-.*"
   # Something only on the token report screen
-  SEL_REPORT_READY: "(.*Flags.*|.*旗標.*|.*Raw data.*|.*原始數據.*)"
+  SEL_REPORT_READY: "(.*Findings.*|.*檢查結果.*|.*原始數據.*|.*Raw.*)"
 ---
 - launchApp:
     clearState: true
