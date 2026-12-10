@@ -1,10 +1,12 @@
 import Constants from 'expo-constants';
 
-const rawApi = (process.env.EXPO_PUBLIC_API_URL ?? '').trim();
+/** Deployed TAILRUNNER proxy (Cloudflare Worker). Used when EXPO_PUBLIC_API_URL is unset. */
+export const DEFAULT_API_URL = 'https://tailrunner-proxy.dinoxxur.workers.dev';
 
-/** Proxy base URL without trailing slash, or null when running on bundled mock fixtures. */
-export const API_URL: string | null =
-  rawApi === '' || rawApi.toLowerCase() === 'mock' ? null : rawApi.replace(/\/+$/, '');
+const rawApi = (process.env.EXPO_PUBLIC_API_URL ?? '').trim() || DEFAULT_API_URL;
+
+/** Proxy base URL without trailing slash, or null when EXPO_PUBLIC_API_URL=mock (bundled offline fixtures). */
+export const API_URL: string | null = rawApi.toLowerCase() === 'mock' ? null : rawApi.replace(/\/+$/, '');
 export const USE_MOCK = API_URL === null;
 
 /** Wallet loaded by "Try demo wallet" (the proxy's DEMO_WALLET_ADDRESS; proxy + mocks return demo data for it). */
