@@ -1,0 +1,65 @@
+{
+  "dataMode": "demo",
+  "generatedAt": "2026-12-10T12:00:00.000Z",
+  "mint": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+  "symbol": "SKR",
+  "name": "Seeker",
+  "imageUrl": null,
+  "usdPrice": 0.021,
+  "change24hPct": -3.8,
+  "marketCapUsd": 112000000,
+  "fdvUsd": 210000000,
+  "liquidityUsd": 4850000,
+  "volume24hUsd": 6200000,
+  "topPool": {
+    "address": "BTkPb28hKR18D5PB9dvMLC5g5Bsu4rHu6LQ717T1iUQz",
+    "name": "SKR / USDC",
+    "dex": "meteora",
+    "createdAt": "2026-01-24T12:00:00.000Z",
+    "ageDays": 320
+  },
+  "holders": {
+    "count": 168400,
+    "top10Pct": 28.2
+  },
+  "authorities": {
+    "mint": "FMNn5sorEBbEoGQGrh7y3xSbYGt116F12FpL2VTsohiw",
+    "freeze": null,
+    "known": true
+  },
+  "gtScore": 81.7,
+  "verified": true,
+  "score": 100,
+  "level": "safe",
+  "flags": [
+    {
+      "code": "MINT_AUTHORITY_ACTIVE",
+      "severity": "info",
+      "penalty": 0,
+      "title": {
+        "en": "Mint authority held by issuer",
+        "zh": "增發權限由發行方持有"
+      },
+      "detail": {
+        "en": "The issuer can still mint new tokens; normal for this well-known asset.",
+        "zh": "發行方仍可增發新代幣，這對這種知名資產來說是正常的。"
+      },
+      "value": "FMNn5sorEBbEoGQGrh7y3xSbYGt116F12FpL2VTsohiw"
+    },
+    {
+      "code": "VERIFIED_ASSET",
+      "severity": "info",
+      "penalty": 0,
+      "title": {
+        "en": "Verified asset",
+        "zh": "已驗證資產"
+      },
+      "detail": {
+        "en": "This is a well-known asset on TAILRUNNER's built-in allowlist.",
+        "zh": "這是 TAILRUNNER 內建白名單上的知名資產。"
+      },
+      "value": null
+    }
+  ],
+  "source": "coingecko"
+}

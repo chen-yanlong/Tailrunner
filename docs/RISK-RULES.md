@@ -5,6 +5,7 @@ Level: score ≥ 75 → `safe`; 50–74 → `caution`; < 50 → `danger`. No pri
 
 | Code | Condition | Severity | Penalty |
 |---|---|---|---|
+| HONEYPOT | CoinGecko `is_honeypot` = "yes" | high | 50 |
 | MINT_AUTHORITY_ACTIVE | mint authority not null | high | 25 |
 | FREEZE_AUTHORITY_ACTIVE | freeze authority not null | high | 25 |
 | NO_POOL | price known but no pool / liquidity = 0 | high | 30 |
@@ -18,7 +19,7 @@ Level: score ≥ 75 → `safe`; 50–74 → `caution`; < 50 → `danger`. No pri
 | LOW_VOLUME | 24h volume < $1,000 | medium | 10 |
 | LOW_GT_SCORE | GeckoTerminal score < 30 | medium | 10 |
 
-**Verified allowlist** (SOL/wSOL, USDC, USDT, SKR, JUP, JitoSOL, mSOL, BONK, PYTH …): authority flags become severity `info`, penalty 0 (USDC/USDT legitimately keep freeze authority), and an `info` flag `VERIFIED_ASSET` is added.
+**Verified allowlist** (CoinGecko `gt_verified` = true, or built-in list: SOL/wSOL, USDC, USDT, SKR, JUP, JitoSOL, mSOL, BONK, PYTH …): authority flags become severity `info`, penalty 0 (USDC/USDT legitimately keep freeze authority), and an `info` flag `VERIFIED_ASSET` is added.
 
 **Wallet score** = Σ(score × weight) / Σ weight over tokens with a score, weight = max(usdValue, 1). Unknown tokens are excluded from the average but counted. Grade: A ≥ 85, B ≥ 70, C ≥ 55, D ≥ 40, else F.
 

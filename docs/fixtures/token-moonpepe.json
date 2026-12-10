@@ -1,0 +1,73 @@
+{
+  "dataMode": "demo",
+  "generatedAt": "2026-12-10T12:00:00.000Z",
+  "mint": "25UTobMNxw73paA8ZxgzDiom9t8kqVMxarYY2NcbonBL",
+  "symbol": "MOONPEPE",
+  "name": "Moon Pepe Inu",
+  "imageUrl": null,
+  "usdPrice": 0.0000041,
+  "change24hPct": -12.5,
+  "marketCapUsd": null,
+  "fdvUsd": 41000,
+  "liquidityUsd": 0,
+  "volume24hUsd": 120,
+  "topPool": null,
+  "holders": {
+    "count": 96,
+    "top10Pct": 22
+  },
+  "authorities": {
+    "mint": "5wXnDVkG8zePVmujqVg9vN63bzgF2MZfjWEWmkTz66C4",
+    "freeze": null,
+    "known": true
+  },
+  "gtScore": null,
+  "verified": false,
+  "score": 35,
+  "level": "danger",
+  "flags": [
+    {
+      "code": "NO_POOL",
+      "severity": "high",
+      "penalty": 30,
+      "title": {
+        "en": "No trading pool",
+        "zh": "沒有交易池子"
+      },
+      "detail": {
+        "en": "There is a price but no liquidity pool — you may not be able to sell at all.",
+        "zh": "雖然有報價，但沒有任何有流動性的池子，你可能完全賣不掉。"
+      },
+      "value": 0
+    },
+    {
+      "code": "MINT_AUTHORITY_ACTIVE",
+      "severity": "high",
+      "penalty": 25,
+      "title": {
+        "en": "Mint authority active",
+        "zh": "增發權限仍在"
+      },
+      "detail": {
+        "en": "Someone (5wXn…66C4) can still mint unlimited new tokens and dilute your holdings.",
+        "zh": "有人（5wXn…66C4）仍可無限增發新幣，稀釋你手上的持幣價值。"
+      },
+      "value": "5wXnDVkG8zePVmujqVg9vN63bzgF2MZfjWEWmkTz66C4"
+    },
+    {
+      "code": "LOW_VOLUME",
+      "severity": "medium",
+      "penalty": 10,
+      "title": {
+        "en": "Almost no trading",
+        "zh": "幾乎沒有交易量"
+      },
+      "detail": {
+        "en": "Only $120 traded in 24 hours — buyers may be hard to find.",
+        "zh": "過去 24 小時只成交 $120，可能很難找到買家。"
+      },
+      "value": 120
+    }
+  ],
+  "source": "coingecko"
+}

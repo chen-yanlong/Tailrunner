@@ -1,0 +1,65 @@
+{
+  "dataMode": "demo",
+  "generatedAt": "2026-12-10T12:00:00.000Z",
+  "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "symbol": "BONK",
+  "name": "Bonk",
+  "imageUrl": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg",
+  "usdPrice": 0.0000215,
+  "change24hPct": -6.2,
+  "marketCapUsd": 1670000000,
+  "fdvUsd": 1890000000,
+  "liquidityUsd": 21400000,
+  "volume24hUsd": 96000000,
+  "topPool": {
+    "address": "4XyqTo5rRGQVXtZgaZFF4633cMLWU1qF3iTKXq39qMh6",
+    "name": "BONK / SOL",
+    "dex": "orca",
+    "createdAt": "2025-01-09T12:00:00.000Z",
+    "ageDays": 700
+  },
+  "holders": {
+    "count": 952000,
+    "top10Pct": 33.1
+  },
+  "authorities": {
+    "mint": null,
+    "freeze": null,
+    "known": true
+  },
+  "gtScore": 88.3,
+  "verified": true,
+  "score": 90,
+  "level": "safe",
+  "flags": [
+    {
+      "code": "TOP10_CONCENTRATION_MED",
+      "severity": "medium",
+      "penalty": 10,
+      "title": {
+        "en": "Concentrated holders",
+        "zh": "籌碼偏集中"
+      },
+      "detail": {
+        "en": "The top 10 wallets hold 33.1% of the supply.",
+        "zh": "前十大持有者握有 33.1% 的供應量，籌碼偏集中。"
+      },
+      "value": 33.1
+    },
+    {
+      "code": "VERIFIED_ASSET",
+      "severity": "info",
+      "penalty": 0,
+      "title": {
+        "en": "Verified asset",
+        "zh": "已驗證資產"
+      },
+      "detail": {
+        "en": "This is a well-known asset on TAILRUNNER's built-in allowlist.",
+        "zh": "這是 TAILRUNNER 內建白名單上的知名資產。"
+      },
+      "value": null
+    }
+  ],
+  "source": "coingecko"
+}

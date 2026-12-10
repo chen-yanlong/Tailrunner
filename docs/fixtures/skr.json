@@ -1,0 +1,35 @@
+{
+  "dataMode": "demo",
+  "generatedAt": "2026-12-10T12:00:00.000Z",
+  "mint": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+  "symbol": "SKR",
+  "name": "Seeker",
+  "imageUrl": null,
+  "usdPrice": 0.021,
+  "change24hPct": -3.8,
+  "marketCapUsd": 112000000,
+  "liquidityUsd": 4850000,
+  "volume24hUsd": 6200000,
+  "holders": 168400,
+  "pools": [
+    {
+      "address": "BTkPb28hKR18D5PB9dvMLC5g5Bsu4rHu6LQ717T1iUQz",
+      "name": "SKR / USDC",
+      "dex": "meteora",
+      "liquidityUsd": 2910000
+    },
+    {
+      "address": "FAH4eZxjGYRjYV2y4gWExSAkta6iAwRvwbZoitvBVPyM",
+      "name": "SKR / SOL",
+      "dex": "orca",
+      "liquidityUsd": 1240000
+    },
+    {
+      "address": "EZwgNParAsSLqZRGnV83EMTb6wxM5wejepxmRBcbzdaQ",
+      "name": "SKR / SOL",
+      "dex": "raydium-clmm",
+      "liquidityUsd": 700000
+    }
+  ],
+  "source": "coingecko"
+}

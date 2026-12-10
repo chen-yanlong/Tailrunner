@@ -1,0 +1,184 @@
+{
+  "dataMode": "demo",
+  "generatedAt": "2026-12-10T12:00:00.000Z",
+  "address": "5dHFq4qURU3TohUrJ1LxrphnN27Ys22tGnQF3T261Pe5",
+  "score": 69,
+  "grade": "C",
+  "summary": {
+    "tokenCount": 10,
+    "analyzedCount": 10,
+    "skippedCount": 0,
+    "totalUsd": 6111.68,
+    "dangerCount": 2,
+    "cautionCount": 3,
+    "unknownCount": 1,
+    "riskyUsd": 2645.9
+  },
+  "tokens": [
+    {
+      "mint": "24oK2NURAu1um94aowGNKn3581xZkYQCRiX5HpQbSmfT",
+      "symbol": "RUGCAT",
+      "name": "Rug Cat",
+      "imageUrl": null,
+      "amount": 4200000,
+      "usdPrice": 0.00031,
+      "usdValue": 1302,
+      "change24hPct": 184.2,
+      "score": 0,
+      "level": "danger",
+      "topFlags": [
+        "MINT_AUTHORITY_ACTIVE",
+        "FREEZE_AUTHORITY_ACTIVE",
+        "LOW_LIQUIDITY"
+      ]
+    },
+    {
+      "mint": "25UTobMNxw73paA8ZxgzDiom9t8kqVMxarYY2NcbonBL",
+      "symbol": "MOONPEPE",
+      "name": "Moon Pepe Inu",
+      "imageUrl": null,
+      "amount": 90000000,
+      "usdPrice": 0.0000041,
+      "usdValue": 369,
+      "change24hPct": -12.5,
+      "score": 35,
+      "level": "danger",
+      "topFlags": [
+        "NO_POOL",
+        "MINT_AUTHORITY_ACTIVE",
+        "LOW_VOLUME"
+      ]
+    },
+    {
+      "mint": "AZwi2fGcnW3f67RjDKUxUjvAzBrwuqWAA1F7hToTrCdH",
+      "symbol": "GIGAWIF",
+      "name": "Giga Wif Hat",
+      "imageUrl": null,
+      "amount": 52000,
+      "usdPrice": 0.0123,
+      "usdValue": 639.6,
+      "change24hPct": 18.6,
+      "score": 70,
+      "level": "caution",
+      "topFlags": [
+        "THIN_LIQUIDITY",
+        "TOP10_CONCENTRATION_MED",
+        "POOL_NEW"
+      ]
+    },
+    {
+      "mint": "xVo8ikJToo7hy7zp2Kd2JbuNWaeBvoL2ytGfZTdRY4T",
+      "symbol": "SLRP",
+      "name": "Solarpunk",
+      "imageUrl": null,
+      "amount": 3100,
+      "usdPrice": 0.088,
+      "usdValue": 272.8,
+      "change24hPct": 4.1,
+      "score": 65,
+      "level": "caution",
+      "topFlags": [
+        "FREEZE_AUTHORITY_ACTIVE",
+        "LOW_GT_SCORE"
+      ]
+    },
+    {
+      "mint": "HhXwrcu5UcsazAMtbi8BU55xnuQd9Bt8TWWLM7oDZPLE",
+      "symbol": "DUSTY",
+      "name": "Dusty Coin",
+      "imageUrl": null,
+      "amount": 1250000,
+      "usdPrice": 0.00005,
+      "usdValue": 62.5,
+      "change24hPct": -63.4,
+      "score": 70,
+      "level": "caution",
+      "topFlags": [
+        "THIN_LIQUIDITY",
+        "HIGH_VOLATILITY",
+        "LOW_VOLUME"
+      ]
+    },
+    {
+      "mint": "DpL54nNTR5QBaZuMdPXF21CVAbdrpCwCUDiKpQj8xSzM",
+      "symbol": null,
+      "name": null,
+      "imageUrl": null,
+      "amount": 777777,
+      "usdPrice": null,
+      "usdValue": null,
+      "change24hPct": null,
+      "score": null,
+      "level": "unknown",
+      "topFlags": [
+        "MINT_AUTHORITY_ACTIVE",
+        "NO_MARKET_DATA"
+      ]
+    },
+    {
+      "mint": "So11111111111111111111111111111111111111112",
+      "symbol": "SOL",
+      "name": "Solana",
+      "imageUrl": "https://coin-images.coingecko.com/coins/images/4128/large/solana.png",
+      "amount": 12.4,
+      "usdPrice": 142.18,
+      "usdValue": 1763.03,
+      "change24hPct": 2.4,
+      "score": 100,
+      "level": "safe",
+      "topFlags": [
+        "VERIFIED_ASSET"
+      ]
+    },
+    {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "imageUrl": "https://coin-images.coingecko.com/coins/images/6319/large/usdc.png",
+      "amount": 850.25,
+      "usdPrice": 1,
+      "usdValue": 850.25,
+      "change24hPct": 0.01,
+      "score": 100,
+      "level": "safe",
+      "topFlags": [
+        "VERIFIED_ASSET"
+      ]
+    },
+    {
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "symbol": "BONK",
+      "name": "Bonk",
+      "imageUrl": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg",
+      "amount": 25000000,
+      "usdPrice": 0.0000215,
+      "usdValue": 537.5,
+      "change24hPct": -6.2,
+      "score": 90,
+      "level": "safe",
+      "topFlags": [
+        "TOP10_CONCENTRATION_MED"
+      ]
+    },
+    {
+      "mint": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+      "symbol": "SKR",
+      "name": "Seeker",
+      "imageUrl": null,
+      "amount": 15000,
+      "usdPrice": 0.021,
+      "usdValue": 315,
+      "change24hPct": -3.8,
+      "score": 100,
+      "level": "safe",
+      "topFlags": [
+        "VERIFIED_ASSET"
+      ]
+    }
+  ],
+  "seeker": {
+    "hasSGT": false,
+    "sgtMint": null
+  },
+  "source": "coingecko"
+}

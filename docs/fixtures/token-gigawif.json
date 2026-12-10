@@ -1,0 +1,79 @@
+{
+  "dataMode": "demo",
+  "generatedAt": "2026-12-10T12:00:00.000Z",
+  "mint": "AZwi2fGcnW3f67RjDKUxUjvAzBrwuqWAA1F7hToTrCdH",
+  "symbol": "GIGAWIF",
+  "name": "Giga Wif Hat",
+  "imageUrl": null,
+  "usdPrice": 0.0123,
+  "change24hPct": 18.6,
+  "marketCapUsd": 1230000,
+  "fdvUsd": 1230000,
+  "liquidityUsd": 24500,
+  "volume24hUsd": 87300,
+  "topPool": {
+    "address": "63sdaBoCVAcFuzmEbbfnVvvjyeVaMwk5H6uc8Q2DwhK9",
+    "name": "GIGAWIF / SOL",
+    "dex": "raydium",
+    "createdAt": "2026-12-07T00:00:00.000Z",
+    "ageDays": 3.5
+  },
+  "holders": {
+    "count": 2870,
+    "top10Pct": 41.3
+  },
+  "authorities": {
+    "mint": null,
+    "freeze": null,
+    "known": true
+  },
+  "gtScore": 54,
+  "verified": false,
+  "score": 70,
+  "level": "caution",
+  "flags": [
+    {
+      "code": "THIN_LIQUIDITY",
+      "severity": "medium",
+      "penalty": 10,
+      "title": {
+        "en": "Thin liquidity",
+        "zh": "流動性偏薄"
+      },
+      "detail": {
+        "en": "Liquidity is $24,500 — selling a larger amount will move the price noticeably.",
+        "zh": "流動性只有 $24,500，賣比較多時價格會明顯滑落。"
+      },
+      "value": 24500
+    },
+    {
+      "code": "TOP10_CONCENTRATION_MED",
+      "severity": "medium",
+      "penalty": 10,
+      "title": {
+        "en": "Concentrated holders",
+        "zh": "籌碼偏集中"
+      },
+      "detail": {
+        "en": "The top 10 wallets hold 41.3% of the supply.",
+        "zh": "前十大持有者握有 41.3% 的供應量，籌碼偏集中。"
+      },
+      "value": 41.3
+    },
+    {
+      "code": "POOL_NEW",
+      "severity": "medium",
+      "penalty": 10,
+      "title": {
+        "en": "New pool",
+        "zh": "池子很新"
+      },
+      "detail": {
+        "en": "The main pool is only 3.5 days old, so there is little track record.",
+        "zh": "主要池子才建立 3.5 天，歷史紀錄很少。"
+      },
+      "value": 3.5
+    }
+  ],
+  "source": "coingecko"
+}

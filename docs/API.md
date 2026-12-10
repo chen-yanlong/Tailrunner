@@ -29,7 +29,7 @@ type FlagCode =
   | "TOP10_CONCENTRATION_HIGH" | "TOP10_CONCENTRATION_MED"
   | "POOL_VERY_NEW" | "POOL_NEW"
   | "HIGH_VOLATILITY" | "LOW_VOLUME" | "LOW_GT_SCORE"
-  | "NO_MARKET_DATA" | "VERIFIED_ASSET";
+  | "NO_MARKET_DATA" | "VERIFIED_ASSET" | "HONEYPOT";
 
 type TokenSummary = {
   mint: string; symbol: string | null; name: string | null; imageUrl: string | null;
@@ -48,7 +48,7 @@ type TokenReport = {
   liquidityUsd: number | null; volume24hUsd: number | null;
   topPool: { address: string; name: string | null; dex: string | null; createdAt: string | null; ageDays: number | null } | null;
   holders: { count: number | null; top10Pct: number | null } | null;
-  authorities: { mint: string | null; freeze: string | null; known: boolean };  // known=false if we could not read them
+  authorities: { mint: string | null; freeze: string | null; known: boolean };  // authority address from RPC, or "active" if only CoinGecko's "yes" is known; null = renounced; known=false if unreadable
   gtScore: number | null;
   verified: boolean;           // on the built-in allowlist (SOL, USDC, USDT, SKR, JUP, ...)
   score: number | null; level: Level; flags: Flag[];   // flags sorted by penalty desc

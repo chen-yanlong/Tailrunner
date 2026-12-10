@@ -1,0 +1,135 @@
+{
+  "dataMode": "demo",
+  "generatedAt": "2026-12-10T12:00:00.000Z",
+  "mint": "24oK2NURAu1um94aowGNKn3581xZkYQCRiX5HpQbSmfT",
+  "symbol": "RUGCAT",
+  "name": "Rug Cat",
+  "imageUrl": null,
+  "usdPrice": 0.00031,
+  "change24hPct": 184.2,
+  "marketCapUsd": null,
+  "fdvUsd": 310000,
+  "liquidityUsd": 3200,
+  "volume24hUsd": 48900,
+  "topPool": {
+    "address": "CUbeWH78reULvLaXN6TRmY2JUJe3ftWkRjSRnNRf88so",
+    "name": "RUGCAT / SOL",
+    "dex": "pumpswap",
+    "createdAt": "2026-12-10T02:00:00.000Z",
+    "ageDays": 0.4166666666666667
+  },
+  "holders": {
+    "count": 412,
+    "top10Pct": 78.4
+  },
+  "authorities": {
+    "mint": "EuwJSWeSUNsFsnRvvUPEV8tGMTTuREjV2mCiX8hfE1wX",
+    "freeze": "EuwJSWeSUNsFsnRvvUPEV8tGMTTuREjV2mCiX8hfE1wX",
+    "known": true
+  },
+  "gtScore": 12.5,
+  "verified": false,
+  "score": 0,
+  "level": "danger",
+  "flags": [
+    {
+      "code": "MINT_AUTHORITY_ACTIVE",
+      "severity": "high",
+      "penalty": 25,
+      "title": {
+        "en": "Mint authority active",
+        "zh": "增發權限仍在"
+      },
+      "detail": {
+        "en": "Someone (EuwJ…E1wX) can still mint unlimited new tokens and dilute your holdings.",
+        "zh": "有人（EuwJ…E1wX）仍可無限增發新幣，稀釋你手上的持幣價值。"
+      },
+      "value": "EuwJSWeSUNsFsnRvvUPEV8tGMTTuREjV2mCiX8hfE1wX"
+    },
+    {
+      "code": "FREEZE_AUTHORITY_ACTIVE",
+      "severity": "high",
+      "penalty": 25,
+      "title": {
+        "en": "Freeze authority active",
+        "zh": "凍結權限仍在"
+      },
+      "detail": {
+        "en": "Someone (EuwJ…E1wX) can freeze your tokens so you can never sell them.",
+        "zh": "有人（EuwJ…E1wX）可以凍結你的代幣，讓你永遠賣不掉。"
+      },
+      "value": "EuwJSWeSUNsFsnRvvUPEV8tGMTTuREjV2mCiX8hfE1wX"
+    },
+    {
+      "code": "LOW_LIQUIDITY",
+      "severity": "high",
+      "penalty": 25,
+      "title": {
+        "en": "Very low liquidity",
+        "zh": "流動性極低"
+      },
+      "detail": {
+        "en": "Only $3,200 of liquidity — even a small sell can crash the price.",
+        "zh": "流動性只有 $3,200，賣出一點就可能讓價格大跌。"
+      },
+      "value": 3200
+    },
+    {
+      "code": "TOP10_CONCENTRATION_HIGH",
+      "severity": "high",
+      "penalty": 20,
+      "title": {
+        "en": "Top 10 holders own most supply",
+        "zh": "前十大持有者握有過半籌碼"
+      },
+      "detail": {
+        "en": "The top 10 wallets hold 78.4% of the supply — a few sellers can dump the price.",
+        "zh": "前十大持有者握有 78.4% 的供應量，少數人一賣價格就可能崩。"
+      },
+      "value": 78.4
+    },
+    {
+      "code": "POOL_VERY_NEW",
+      "severity": "high",
+      "penalty": 20,
+      "title": {
+        "en": "Brand-new pool",
+        "zh": "池子剛建立"
+      },
+      "detail": {
+        "en": "The main pool was created only 10 hours ago — rug pulls often happen in the first day.",
+        "zh": "主要池子在 10 小時前才建立，跑路常發生在第一天。"
+      },
+      "value": 0.4166666666666667
+    },
+    {
+      "code": "HIGH_VOLATILITY",
+      "severity": "medium",
+      "penalty": 10,
+      "title": {
+        "en": "Extreme price swings",
+        "zh": "價格波動劇烈"
+      },
+      "detail": {
+        "en": "The price moved 184.2% in 24 hours.",
+        "zh": "過去 24 小時價格波動達 184.2%。"
+      },
+      "value": 184.2
+    },
+    {
+      "code": "LOW_GT_SCORE",
+      "severity": "medium",
+      "penalty": 10,
+      "title": {
+        "en": "Low GeckoTerminal score",
+        "zh": "GeckoTerminal 評分偏低"
+      },
+      "detail": {
+        "en": "GeckoTerminal rates this token 13/100 based on its pools, trading and info.",
+        "zh": "GeckoTerminal 根據池子、交易與資訊完整度給這個代幣 13/100 分。"
+      },
+      "value": 12.5
+    }
+  ],
+  "source": "coingecko"
+}
