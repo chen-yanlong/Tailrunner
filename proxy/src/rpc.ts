@@ -10,8 +10,15 @@ export const _rpcCache = rpcCache;
 
 export type Rpc = { call<T = any>(method: string, params: unknown[]): Promise<T> };
 
+/** Accepts http(s) or ws(s) endpoint URLs (e.g. Helius' wss:// URL) and returns the HTTP JSON-RPC URL. */
+export function normalizeRpcUrl(raw: string | undefined): string {
+  const v = (raw ?? "").trim().replace(/^["']|["']$/g, "");
+  if (!v) return "";
+  return v.replace(/^wss:\/\//i, "https://").replace(/^ws:\/\//i, "http://");
+}
+
 export function makeRpc(env: Env, fetchImpl: typeof fetch = fetch): Rpc {
-  const url = env.SOLANA_RPC_URL?.trim() || DEFAULT_RPC_URL;
+  const url = normalizeRpcUrl(env.SOLANA_RPC_URL) || DEFAULT_RPC_URL;
   return {
     async call<T>(method: string, params: unknown[]): Promise<T> {
       const key = `${url}|${method}|${JSON.stringify(params)}`;
@@ -26,7 +33,9 @@ export function makeRpc(env: Env, fetchImpl: typeof fetch = fetch): Rpc {
           signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
         });
       } catch (e) {
-        throw new RpcError(`rpc ${method} network/timeout: ${(e as Error).name}`);
+        let hint = "invalid-url";
+        try { const u = new URL(url); hint = `${u.protocol}//${u.host}`; } catch { /* keep hint */ }
+        throw new RpcError(`rpc ${method} network/timeout: ${(e as Error).name} [${hint}]`);
       }
       if (!res.ok) throw new RpcError(`rpc ${method} HTTP ${res.status}`);
       const j: any = await res.json().catch(() => null);

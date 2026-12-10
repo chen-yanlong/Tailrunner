@@ -90,6 +90,11 @@ if [ "$SIGNED" = 1 ]; then
   )
 fi
 
+# Memory: on a 16 GB box a 4g Gradle daemon + per-module Kotlin daemons + clang got
+# OOM-killed, so Kotlin compiles in-process and daemons are stopped afterwards.
+stop_daemons() { (cd "$APP_DIR/android" && ./gradlew --stop >/dev/null 2>&1) || true; }
+[ "${KEEP_GRADLE_DAEMON:-0}" = 1 ] || trap stop_daemons EXIT
+
 log "gradlew assembleRelease"
 start=$(date +%s)
 (
@@ -98,6 +103,7 @@ start=$(date +%s)
     -PreactNativeArchitectures="$ABIS" \
     "-Dorg.gradle.jvmargs=-Xmx$GRADLE_XMX -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" \
     -Dorg.gradle.internal.repository.max.retries=8 -Dorg.gradle.internal.repository.initial.backoff=1000 \
+    -Pkotlin.compiler.execution.strategy="${KOTLIN_EXECUTION_STRATEGY:-in-process}" \
     --max-workers="$GRADLE_WORKERS" --console=plain ${GRADLE_ARGS:-}
 )
 log "gradle finished in $(( $(date +%s) - start ))s"
