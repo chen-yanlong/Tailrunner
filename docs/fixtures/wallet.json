@@ -2,13 +2,13 @@
   "dataMode": "demo",
   "generatedAt": "2026-12-10T12:00:00.000Z",
   "address": "5dHFq4qURU3TohUrJ1LxrphnN27Ys22tGnQF3T261Pe5",
-  "score": 67,
+  "score": 58,
   "grade": "C",
   "summary": {
     "tokenCount": 10,
     "analyzedCount": 10,
     "skippedCount": 0,
-    "totalUsd": 5854.73,
+    "totalUsd": 4824.91,
     "dangerCount": 2,
     "cautionCount": 3,
     "unknownCount": 1,
@@ -116,21 +116,6 @@
       ]
     },
     {
-      "mint": "So11111111111111111111111111111111111111112",
-      "symbol": "SOL",
-      "name": "Solana",
-      "imageUrl": "https://coin-images.coingecko.com/coins/images/4128/large/solana.png",
-      "amount": 12.4,
-      "usdPrice": 142.18,
-      "usdValue": 1763.03,
-      "change24hPct": 2.4,
-      "score": 100,
-      "level": "safe",
-      "topFlags": [
-        "VERIFIED_ASSET"
-      ]
-    },
-    {
       "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       "symbol": "USDC",
       "name": "USD Coin",
@@ -139,6 +124,21 @@
       "usdPrice": 1,
       "usdValue": 850.25,
       "change24hPct": 0.01,
+      "score": 90,
+      "level": "safe",
+      "topFlags": [
+        "TOP10_CONCENTRATION_MED"
+      ]
+    },
+    {
+      "mint": "So11111111111111111111111111111111111111112",
+      "symbol": "SOL",
+      "name": "Solana",
+      "imageUrl": "https://coin-images.coingecko.com/coins/images/4128/large/solana.png",
+      "amount": 12.4,
+      "usdPrice": 59.13,
+      "usdValue": 733.21,
+      "change24hPct": -4.03,
       "score": 100,
       "level": "safe",
       "topFlags": [

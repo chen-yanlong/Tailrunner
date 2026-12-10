@@ -21,7 +21,7 @@ export function demoTokens(now: Date): DemoToken[] {
       facts: {
         mint: WSOL_MINT, symbol: "SOL", name: "Solana",
         imageUrl: "https://coin-images.coingecko.com/coins/images/4128/large/solana.png",
-        usdPrice: 142.18, change24hPct: 2.4, marketCapUsd: 77_400_000_000, fdvUsd: 86_100_000_000,
+        usdPrice: 59.13, change24hPct: -4.03, marketCapUsd: 32_900_000_000, fdvUsd: 36_100_000_000,
         liquidityUsd: 612_000_000, volume24hUsd: 1_840_000_000,
         topPool: pool("AV3r3iyWVDSTpw8ew5Cpf8KrEedHZw173yJHqLhJUwH9", "SOL / USDC", "raydium-clmm", 1012, now),
         holders: { count: null, top10Pct: null },
@@ -38,7 +38,7 @@ export function demoTokens(now: Date): DemoToken[] {
         usdPrice: 1.0, change24hPct: 0.01, marketCapUsd: 9_120_000_000, fdvUsd: 9_120_000_000,
         liquidityUsd: 488_000_000, volume24hUsd: 2_310_000_000,
         topPool: pool("GnxiVboVxVHqjbgAgJXHZXB7AkhBRs4uNGvqAX8sUpfw", "USDC / USDT", "orca", 1150, now),
-        holders: { count: 4_310_000, top10Pct: 24.6 },
+        holders: { count: 9_645_873, top10Pct: 37.07 },
         authorities: { mint: "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG", freeze: "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar", known: true },
         gtScore: 95.4,
       },

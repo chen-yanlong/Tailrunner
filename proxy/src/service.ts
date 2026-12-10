@@ -11,7 +11,7 @@ import {
   type CgMarket,
   type CgPool,
 } from "./coingecko";
-import { MAX_ANALYZED_TOKENS, MAX_PRICED_TOKENS, SKR_MINT, VERIFIED_MINTS, isVerified } from "./constants";
+import { MAX_ANALYZED_TOKENS, MAX_PRICED_TOKENS, SKR_MINT, VERIFIED_MINTS, WSOL_MINT, isVerified } from "./constants";
 import { demoSkr, demoTokenReport, demoWallet } from "./demo";
 import { buildTokenReport, buildWallet } from "./report";
 import { getHoldings, getMint, getMints, makeRpc, RpcError, type MintInfo, type Rpc } from "./rpc";
@@ -93,7 +93,8 @@ export function buildFacts(mint: string, now: Date, m?: CgMarket | null, info?: 
     liquidityUsd: m?.liquidityUsd ?? null,
     volume24hUsd: m?.volume24hUsd ?? null,
     topPool: top ? toTopPool(top, now) : null,
-    holders: info ? { count: info.holdersCount, top10Pct: info.top10Pct } : null,
+    // wSOL holder stats describe wrapped-SOL token accounts (mostly DEX vaults), not SOL holders → omit.
+    holders: info && mint !== WSOL_MINT ? { count: info.holdersCount, top10Pct: info.top10Pct } : null,
     authorities,
     gtScore: info?.gtScore ?? null,
     gtVerified: info?.gtVerified ?? false,
