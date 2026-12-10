@@ -16,8 +16,8 @@
 #   ALLOW_UNSIGNED=1 build even without a keystore (APK signed with debug key - NOT for release)
 #
 # Signing is injected at build time via AGP's android.injected.signing.* Gradle
-# properties (passed as ORG_GRADLE_PROJECT_* env vars, so passwords never appear on a
-# command line, in android/ or in git).
+# properties, written temporarily into the generated android/gradle.properties and
+# restored afterwards (never on a command line, never in git).
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -80,26 +80,39 @@ fi
 printf 'sdk.dir=%s\n' "$ANDROID_HOME" > android/local.properties
 
 # ---- gradle ----
-gradle_env=()
-if [ "$SIGNED" = 1 ]; then
-  gradle_env=(
-    "ORG_GRADLE_PROJECT_android.injected.signing.store.file=$KEYSTORE_PATH"
-    "ORG_GRADLE_PROJECT_android.injected.signing.store.password=$KEYSTORE_PASSWORD"
-    "ORG_GRADLE_PROJECT_android.injected.signing.key.alias=$KEY_ALIAS"
-    "ORG_GRADLE_PROJECT_android.injected.signing.key.password=$KEY_PASSWORD"
-  )
-fi
-
+# Signing: AGP's android.injected.signing.* properties are appended to the generated
+# (gitignored) android/gradle.properties for the duration of the build only, then the
+# original file is restored. (ORG_GRADLE_PROJECT_* env vars are NOT picked up by AGP for
+# these, and -P would expose passwords in `ps`.)
+GP=android/gradle.properties
+GP_BAK="$(mktemp)"
+cp "$GP" "$GP_BAK"
 # Memory: on a 16 GB box a 4g Gradle daemon + per-module Kotlin daemons + clang got
 # OOM-killed, so Kotlin compiles in-process and daemons are stopped afterwards.
-stop_daemons() { (cd "$APP_DIR/android" && ./gradlew --stop >/dev/null 2>&1) || true; }
-[ "${KEEP_GRADLE_DAEMON:-0}" = 1 ] || trap stop_daemons EXIT
+cleanup() {
+  cp "$GP_BAK" "$APP_DIR/$GP" 2>/dev/null || true
+  rm -f "$GP_BAK"
+  if [ "${KEEP_GRADLE_DAEMON:-0}" != 1 ]; then
+    (cd "$APP_DIR/android" && ./gradlew --stop >/dev/null 2>&1) || true
+  fi
+}
+trap cleanup EXIT
+if [ "$SIGNED" = 1 ]; then
+  chmod 600 "$GP"
+  ( umask 077
+    { echo
+      echo "android.injected.signing.store.file=$KEYSTORE_PATH"
+      echo "android.injected.signing.store.password=$KEYSTORE_PASSWORD"
+      echo "android.injected.signing.key.alias=$KEY_ALIAS"
+      echo "android.injected.signing.key.password=$KEY_PASSWORD"
+    } >> "$GP" )
+fi
 
 log "gradlew assembleRelease"
 start=$(date +%s)
 (
   cd android
-  env "${gradle_env[@]}" ./gradlew assembleRelease \
+  ./gradlew assembleRelease \
     -PreactNativeArchitectures="$ABIS" \
     "-Dorg.gradle.jvmargs=-Xmx$GRADLE_XMX -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" \
     -Dorg.gradle.internal.repository.max.retries=8 -Dorg.gradle.internal.repository.initial.backoff=1000 \
@@ -121,7 +134,7 @@ cp "$APK_SRC" "$APK_OUT"
 # ---- verify ----
 BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
 log "apksigner verify"
-"$BT/apksigner" verify --verbose --print-certs "$APK_OUT" 2>&1 | grep -E '^(Verifies|Verified using|Signer #1 certificate (DN|SHA-256))' || true
+"$BT/apksigner" verify --verbose --print-certs "$APK_OUT" 2>&1 | grep -E '^Verifies|^Verified using v[1-3] |certificate (DN|SHA-256)' || true
 "$BT/apksigner" verify "$APK_OUT" >/dev/null 2>&1 || die "apksigner verify FAILED"
 
 log "aapt2 dump badging"
@@ -129,7 +142,7 @@ log "aapt2 dump badging"
 
 if [ "$SIGNED" = 1 ]; then
   want="$(keytool -list -v -keystore "$KEYSTORE_PATH" -storepass:env KEYSTORE_PASSWORD -alias "$KEY_ALIAS" 2>/dev/null | awk '/SHA256:/{print $2}' | tr -d ':' | tr 'A-F' 'a-f')"
-  got="$("$BT/apksigner" verify --print-certs "$APK_OUT" 2>/dev/null | awk '/Signer #1 certificate SHA-256 digest/{print $NF}')"
+  got="$("$BT/apksigner" verify --print-certs "$APK_OUT" 2>/dev/null | awk '/certificate SHA-256 digest/{print $NF; exit}')"
   [ -n "$want" ] && [ "$want" = "$got" ] || die "APK is not signed with the release key (got $got)"
   log "signed with release key (SHA-256 $got)"
 fi
