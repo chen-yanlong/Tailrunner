@@ -1,0 +1,51 @@
+{
+  "dataMode": "demo",
+  "generatedAt": "2026-12-10T12:00:00.000Z",
+  "mint": "So11111111111111111111111111111111111111112",
+  "symbol": "SOL",
+  "name": "Solana",
+  "imageUrl": "https://coin-images.coingecko.com/coins/images/4128/large/solana.png",
+  "usdPrice": 142.18,
+  "change24hPct": 2.4,
+  "marketCapUsd": 77400000000,
+  "fdvUsd": 86100000000,
+  "liquidityUsd": 612000000,
+  "volume24hUsd": 1840000000,
+  "topPool": {
+    "address": "AV3r3iyWVDSTpw8ew5Cpf8KrEedHZw173yJHqLhJUwH9",
+    "name": "SOL / USDC",
+    "dex": "raydium-clmm",
+    "createdAt": "2024-03-03T12:00:00.000Z",
+    "ageDays": 1012
+  },
+  "holders": {
+    "count": null,
+    "top10Pct": null
+  },
+  "authorities": {
+    "mint": null,
+    "freeze": null,
+    "known": true
+  },
+  "gtScore": 92.1,
+  "verified": true,
+  "score": 100,
+  "level": "safe",
+  "flags": [
+    {
+      "code": "VERIFIED_ASSET",
+      "severity": "info",
+      "penalty": 0,
+      "title": {
+        "en": "Verified asset",
+        "zh": "已驗證資產"
+      },
+      "detail": {
+        "en": "This is a well-known asset on TAILRUNNER's built-in allowlist.",
+        "zh": "這是 TAILRUNNER 內建白名單上的知名資產。"
+      },
+      "value": null
+    }
+  ],
+  "source": "coingecko"
+}

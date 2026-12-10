@@ -1,0 +1,33 @@
+import Constants from 'expo-constants';
+
+const rawApi = (process.env.EXPO_PUBLIC_API_URL ?? '').trim();
+
+/** Proxy base URL without trailing slash, or null when running on bundled mock fixtures. */
+export const API_URL: string | null =
+  rawApi === '' || rawApi.toLowerCase() === 'mock' ? null : rawApi.replace(/\/+$/, '');
+export const USE_MOCK = API_URL === null;
+
+/** Wallet loaded by "Try demo wallet" (the proxy's DEMO_WALLET_ADDRESS; proxy + mocks return demo data for it). */
+export const DEMO_WALLET =
+  (process.env.EXPO_PUBLIC_DEMO_WALLET ?? '').trim() || '5dHFq4qURU3TohUrJ1LxrphnN27Ys22tGnQF3T261Pe5';
+
+export const APP_IDENTITY = {
+  name: 'TAILRUNNER',
+  uri: 'https://tailrunner.xyz',
+  icon: 'favicon.ico', // relative to uri
+} as const;
+
+export const SOLANA_CHAIN = 'solana:mainnet' as const;
+
+export const LINKS = {
+  terms: 'https://tailrunner.xyz/terms',
+  privacy: 'https://tailrunner.xyz/privacy',
+  source: 'https://github.com/tailrunner/tailrunner',
+  coingecko: 'https://www.coingecko.com/en/api',
+  geckoTerminalToken: (mint: string) => `https://www.geckoterminal.com/solana/tokens/${mint}`,
+  solscanAccount: (addr: string) => `https://solscan.io/account/${addr}`,
+};
+
+export const APP_VERSION: string = Constants.expoConfig?.version ?? '1.0.0';
+
+export const REQUEST_TIMEOUT_MS = 20000;

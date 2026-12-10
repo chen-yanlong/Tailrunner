@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `npm run dev` (never commit .dev.vars)
+CG_API_KEY=your-coingecko-key
+CG_API_PLAN=demo
+SOLANA_RPC_URL=https://api.mainnet-beta.solana.com

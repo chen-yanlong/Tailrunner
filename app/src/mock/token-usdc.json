@@ -1,0 +1,79 @@
+{
+  "dataMode": "demo",
+  "generatedAt": "2026-12-10T12:00:00.000Z",
+  "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "symbol": "USDC",
+  "name": "USD Coin",
+  "imageUrl": "https://coin-images.coingecko.com/coins/images/6319/large/usdc.png",
+  "usdPrice": 1,
+  "change24hPct": 0.01,
+  "marketCapUsd": 9120000000,
+  "fdvUsd": 9120000000,
+  "liquidityUsd": 488000000,
+  "volume24hUsd": 2310000000,
+  "topPool": {
+    "address": "GnxiVboVxVHqjbgAgJXHZXB7AkhBRs4uNGvqAX8sUpfw",
+    "name": "USDC / USDT",
+    "dex": "orca",
+    "createdAt": "2023-10-17T12:00:00.000Z",
+    "ageDays": 1150
+  },
+  "holders": {
+    "count": 4310000,
+    "top10Pct": 24.6
+  },
+  "authorities": {
+    "mint": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+    "freeze": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+    "known": true
+  },
+  "gtScore": 95.4,
+  "verified": true,
+  "score": 100,
+  "level": "safe",
+  "flags": [
+    {
+      "code": "MINT_AUTHORITY_ACTIVE",
+      "severity": "info",
+      "penalty": 0,
+      "title": {
+        "en": "Mint authority held by issuer",
+        "zh": "增發權限由發行方持有"
+      },
+      "detail": {
+        "en": "The issuer can still mint new tokens; normal for this well-known asset.",
+        "zh": "發行方仍可增發新代幣，這對這種知名資產來說是正常的。"
+      },
+      "value": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG"
+    },
+    {
+      "code": "FREEZE_AUTHORITY_ACTIVE",
+      "severity": "info",
+      "penalty": 0,
+      "title": {
+        "en": "Freeze authority held by issuer",
+        "zh": "凍結權限由發行方持有"
+      },
+      "detail": {
+        "en": "The issuer can freeze accounts for compliance; normal for regulated assets like USDC.",
+        "zh": "發行方可因合規需要凍結帳戶，對 USDC 這類受監管資產來說是正常的。"
+      },
+      "value": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar"
+    },
+    {
+      "code": "VERIFIED_ASSET",
+      "severity": "info",
+      "penalty": 0,
+      "title": {
+        "en": "Verified asset",
+        "zh": "已驗證資產"
+      },
+      "detail": {
+        "en": "This is a well-known asset on TAILRUNNER's built-in allowlist.",
+        "zh": "這是 TAILRUNNER 內建白名單上的知名資產。"
+      },
+      "value": null
+    }
+  ],
+  "source": "coingecko"
+}

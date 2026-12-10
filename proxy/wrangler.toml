@@ -1,0 +1,14 @@
+name = "tailrunner-proxy"
+main = "src/index.ts"
+compatibility_date = "2025-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# "pro" -> https://pro-api.coingecko.com/api/v3 (header x-cg-pro-api-key)
+# "demo" -> https://api.coingecko.com/api/v3 (header x-cg-demo-api-key)
+CG_API_PLAN = "demo"
+SOLANA_RPC_URL = "https://api.mainnet-beta.solana.com"
+
+# Secret (never commit): CG_API_KEY
+#   npx wrangler secret put CG_API_KEY
+# Without it the Worker serves dataMode "demo" fixtures.

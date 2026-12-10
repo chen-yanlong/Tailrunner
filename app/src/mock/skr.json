@@ -1,0 +1,35 @@
+{
+  "dataMode": "demo",
+  "generatedAt": "2026-12-10T12:00:00.000Z",
+  "mint": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+  "symbol": "SKR",
+  "name": "Seeker",
+  "imageUrl": "https://coin-images.coingecko.com/coins/images/70974/large/seeker-logo.jpg",
+  "usdPrice": 0.00837,
+  "change24hPct": -3.55,
+  "marketCapUsd": 62590000,
+  "liquidityUsd": 489900,
+  "volume24hUsd": 65560,
+  "holders": 46215,
+  "pools": [
+    {
+      "address": "BTkPb28hKR18D5PB9dvMLC5g5Bsu4rHu6LQ717T1iUQz",
+      "name": "SKR / USDC",
+      "dex": "orca",
+      "liquidityUsd": 468980
+    },
+    {
+      "address": "FAH4eZxjGYRjYV2y4gWExSAkta6iAwRvwbZoitvBVPyM",
+      "name": "SKR / USDC",
+      "dex": "byreal",
+      "liquidityUsd": 336990
+    },
+    {
+      "address": "EZwgNParAsSLqZRGnV83EMTb6wxM5wejepxmRBcbzdaQ",
+      "name": "SKR / SOL",
+      "dex": "meteora",
+      "liquidityUsd": 54310
+    }
+  ],
+  "source": "coingecko"
+}

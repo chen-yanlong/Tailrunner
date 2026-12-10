@@ -1,0 +1,56 @@
+{
+  "dataMode": "demo",
+  "generatedAt": "2026-12-10T12:00:00.000Z",
+  "mint": "DpL54nNTR5QBaZuMdPXF21CVAbdrpCwCUDiKpQj8xSzM",
+  "symbol": null,
+  "name": null,
+  "imageUrl": null,
+  "usdPrice": null,
+  "change24hPct": null,
+  "marketCapUsd": null,
+  "fdvUsd": null,
+  "liquidityUsd": null,
+  "volume24hUsd": null,
+  "topPool": null,
+  "holders": null,
+  "authorities": {
+    "mint": "DpL54nNTR5QBaZuMdPXF21CVAbdrpCwCUDiKpQj8xSzM",
+    "freeze": null,
+    "known": true
+  },
+  "gtScore": null,
+  "verified": false,
+  "score": null,
+  "level": "unknown",
+  "flags": [
+    {
+      "code": "MINT_AUTHORITY_ACTIVE",
+      "severity": "high",
+      "penalty": 25,
+      "title": {
+        "en": "Mint authority active",
+        "zh": "增發權限仍在"
+      },
+      "detail": {
+        "en": "Someone (DpL5…xSzM) can still mint unlimited new tokens and dilute your holdings.",
+        "zh": "有人（DpL5…xSzM）仍可無限增發新幣，稀釋你手上的持幣價值。"
+      },
+      "value": "DpL54nNTR5QBaZuMdPXF21CVAbdrpCwCUDiKpQj8xSzM"
+    },
+    {
+      "code": "NO_MARKET_DATA",
+      "severity": "medium",
+      "penalty": 0,
+      "title": {
+        "en": "No market data",
+        "zh": "查無市場資料"
+      },
+      "detail": {
+        "en": "Coingecko has no price or pool for this token — treat it as unsellable until proven otherwise.",
+        "zh": "Coingecko 查不到這個代幣的價格或池子，在確認之前請當作賣不掉。"
+      },
+      "value": null
+    }
+  ],
+  "source": "coingecko"
+}

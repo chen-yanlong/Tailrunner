@@ -1,0 +1,65 @@
+{
+  "dataMode": "demo",
+  "generatedAt": "2026-12-10T12:00:00.000Z",
+  "mint": "xVo8ikJToo7hy7zp2Kd2JbuNWaeBvoL2ytGfZTdRY4T",
+  "symbol": "SLRP",
+  "name": "Solarpunk",
+  "imageUrl": null,
+  "usdPrice": 0.088,
+  "change24hPct": 4.1,
+  "marketCapUsd": 8800000,
+  "fdvUsd": 8800000,
+  "liquidityUsd": 182000,
+  "volume24hUsd": 64000,
+  "topPool": {
+    "address": "HNmVys7bkLmafxGRdaPxbeS5TrrETLDqZYB3iELhTUGZ",
+    "name": "SLRP / USDC",
+    "dex": "meteora",
+    "createdAt": "2026-10-25T12:00:00.000Z",
+    "ageDays": 46
+  },
+  "holders": {
+    "count": 5410,
+    "top10Pct": 26.9
+  },
+  "authorities": {
+    "mint": null,
+    "freeze": "5cHMgdBvfQqfuYc1VT6q6DEAR4nu4x3orRzUvt5CNKQb",
+    "known": true
+  },
+  "gtScore": 22,
+  "verified": false,
+  "score": 65,
+  "level": "caution",
+  "flags": [
+    {
+      "code": "FREEZE_AUTHORITY_ACTIVE",
+      "severity": "high",
+      "penalty": 25,
+      "title": {
+        "en": "Freeze authority active",
+        "zh": "凍結權限仍在"
+      },
+      "detail": {
+        "en": "Someone (5cHM…NKQb) can freeze your tokens so you can never sell them.",
+        "zh": "有人（5cHM…NKQb）可以凍結你的代幣，讓你永遠賣不掉。"
+      },
+      "value": "5cHMgdBvfQqfuYc1VT6q6DEAR4nu4x3orRzUvt5CNKQb"
+    },
+    {
+      "code": "LOW_GT_SCORE",
+      "severity": "medium",
+      "penalty": 10,
+      "title": {
+        "en": "Low GeckoTerminal score",
+        "zh": "GeckoTerminal 評分偏低"
+      },
+      "detail": {
+        "en": "GeckoTerminal rates this token 22/100 based on its pools, trading and info.",
+        "zh": "GeckoTerminal 根據池子、交易與資訊完整度給這個代幣 22/100 分。"
+      },
+      "value": 22
+    }
+  ],
+  "source": "coingecko"
+}

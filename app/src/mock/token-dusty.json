@@ -1,0 +1,79 @@
+{
+  "dataMode": "demo",
+  "generatedAt": "2026-12-10T12:00:00.000Z",
+  "mint": "HhXwrcu5UcsazAMtbi8BU55xnuQd9Bt8TWWLM7oDZPLE",
+  "symbol": "DUSTY",
+  "name": "Dusty Coin",
+  "imageUrl": null,
+  "usdPrice": 0.00005,
+  "change24hPct": -63.4,
+  "marketCapUsd": null,
+  "fdvUsd": 50000,
+  "liquidityUsd": 11800,
+  "volume24hUsd": 640,
+  "topPool": {
+    "address": "EEsh36UcEYwtACXEkC9JCyVXT4rLUnR7a72muxYNwnLQ",
+    "name": "DUSTY / SOL",
+    "dex": "raydium",
+    "createdAt": "2026-05-14T12:00:00.000Z",
+    "ageDays": 210
+  },
+  "holders": {
+    "count": 1130,
+    "top10Pct": 29.5
+  },
+  "authorities": {
+    "mint": null,
+    "freeze": null,
+    "known": true
+  },
+  "gtScore": 38,
+  "verified": false,
+  "score": 70,
+  "level": "caution",
+  "flags": [
+    {
+      "code": "THIN_LIQUIDITY",
+      "severity": "medium",
+      "penalty": 10,
+      "title": {
+        "en": "Thin liquidity",
+        "zh": "流動性偏薄"
+      },
+      "detail": {
+        "en": "Liquidity is $11,800 — selling a larger amount will move the price noticeably.",
+        "zh": "流動性只有 $11,800，賣比較多時價格會明顯滑落。"
+      },
+      "value": 11800
+    },
+    {
+      "code": "HIGH_VOLATILITY",
+      "severity": "medium",
+      "penalty": 10,
+      "title": {
+        "en": "Extreme price swings",
+        "zh": "價格波動劇烈"
+      },
+      "detail": {
+        "en": "The price moved -63.4% in 24 hours.",
+        "zh": "過去 24 小時價格波動達 -63.4%。"
+      },
+      "value": -63.4
+    },
+    {
+      "code": "LOW_VOLUME",
+      "severity": "medium",
+      "penalty": 10,
+      "title": {
+        "en": "Almost no trading",
+        "zh": "幾乎沒有交易量"
+      },
+      "detail": {
+        "en": "Only $640 traded in 24 hours — buyers may be hard to find.",
+        "zh": "過去 24 小時只成交 $640，可能很難找到買家。"
+      },
+      "value": 640
+    }
+  ],
+  "source": "coingecko"
+}
