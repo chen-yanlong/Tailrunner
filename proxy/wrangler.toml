@@ -6,7 +6,7 @@ compatibility_flags = ["nodejs_compat"]
 [vars]
 # "pro" -> https://pro-api.coingecko.com/api/v3 (header x-cg-pro-api-key)
 # "demo" -> https://api.coingecko.com/api/v3 (header x-cg-demo-api-key)
-CG_API_PLAN = "demo"
+CG_API_PLAN = "pro"
 SOLANA_RPC_URL = "https://api.mainnet-beta.solana.com"
 
 # Secret (never commit): CG_API_KEY
