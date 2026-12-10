@@ -101,14 +101,14 @@ export function parsePool(p: any): CgPool | null {
   };
 }
 
-/** 24h change of `mint` from a pool: as-is if base token; inverted if quote token; null if unrelated/unknown. */
+/**
+ * 24h USD change of `mint` from a pool: only when it is the pool's base token (GeckoTerminal's
+ * price_change_percentage tracks the base token). For the quote side the figure is a cross rate
+ * (e.g. USDC priced in SOL), so we return null rather than mislead.
+ */
 export function changeForMint(pool: CgPool, mint: string): number | null {
   if (pool.change24hPct == null) return null;
   if (pool.baseMint === mint || pool.baseMint == null) return pool.change24hPct;
-  if (pool.quoteMint === mint) {
-    const r = 1 + pool.change24hPct / 100;
-    return r > 0 ? Math.round((1 / r - 1) * 10000) / 100 : null;
-  }
   return null;
 }
 

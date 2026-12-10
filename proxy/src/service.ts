@@ -44,6 +44,20 @@ export function currentDataMode(env: Env): DataMode {
 }
 
 // ---- facts merge ----
+/**
+ * The token's "main" pool for age/name: highest-reserve pool where the token is the BASE token;
+ * else a pool against an allowlisted base (e.g. SOL / USDC for USDC); else none.
+ * GeckoTerminal's top_pools for quote assets (SOL, USDC) are often brand-new spam pools with
+ * absurd reserves (e.g. "MONERO / USDC"), which must not drive POOL_NEW flags.
+ */
+export function pickMainPool(mint: string, pools: CgPool[]): CgPool | null {
+  const byReserve = (a: CgPool, b: CgPool) => (b.reserveUsd ?? -1) - (a.reserveUsd ?? -1);
+  const base = pools.filter((p) => p.baseMint === mint || p.baseMint == null).sort(byReserve);
+  if (base.length) return base[0];
+  const vetted = pools.filter((p) => p.baseMint != null && isVerified(p.baseMint)).sort(byReserve);
+  return vetted[0] ?? null;
+}
+
 export function buildFacts(mint: string, now: Date, m?: CgMarket | null, info?: CgInfo | null, chain?: MintInfo | null): TokenFacts {
   const vm = VERIFIED_MINTS[mint];
   let authorities: TokenFacts["authorities"];
@@ -56,17 +70,21 @@ export function buildFacts(mint: string, now: Date, m?: CgMarket | null, info?: 
     };
   else authorities = { mint: null, freeze: null, known: false };
 
+  // Token-2022 tokenMetadata extension (on-chain name/symbol) as a last-resort label.
+  const tm = chain?.extensions.find((e) => e?.extension === "tokenMetadata")?.state;
+  const onchainMeta = tm ? { name: typeof tm.name === "string" && tm.name ? tm.name : null, symbol: typeof tm.symbol === "string" && tm.symbol ? tm.symbol : null } : null;
   const pools: CgPool[] = m?.topPools ?? [];
-  const top = pools[0] ?? null;
-  let change: number | null = null;
-  for (const p of pools) {
-    change = changeForMint(p, mint);
-    if (change != null) break;
-  }
+  const top = pickMainPool(mint, pools);
+  let change: number | null = top ? changeForMint(top, mint) : null;
+  if (change == null)
+    for (const p of pools) {
+      change = changeForMint(p, mint);
+      if (change != null) break;
+    }
   return {
     mint,
-    symbol: m?.symbol ?? info?.symbol ?? vm?.symbol ?? null,
-    name: m?.name ?? info?.name ?? vm?.name ?? null,
+    symbol: m?.symbol ?? info?.symbol ?? vm?.symbol ?? onchainMeta?.symbol ?? null,
+    name: m?.name ?? info?.name ?? vm?.name ?? onchainMeta?.name ?? null,
     imageUrl: info?.imageUrl ?? m?.imageUrl ?? null,
     usdPrice: m?.usdPrice ?? null,
     change24hPct: change,
@@ -205,9 +223,10 @@ export async function tokenEndpoint(ctx: Ctx, mint: string): Promise<TokenReport
     if (e instanceof UpstreamError && e.fallbackToDemo) return demoToken(ctx, rpc, mint, now);
     throw new HttpError(502, "UPSTREAM", "Market data provider error.");
   }
-  if (market && market.topPools.length === 0 && market.usdPrice != null) {
+  if (market && market.topPools.every((p) => p.baseMint !== mint)) {
+    // top_pools has no pool where this token is the base (typical for SOL/USDC) → look at /pools.
     const pools = await swallow(fetchPools(cfg, mint, ctx.fetch));
-    if (pools?.length) market = { ...market, topPools: pools };
+    if (pools?.length) market = { ...market, topPools: [...market.topPools, ...pools] };
   }
   const chain = await chainP;
   if (!market && !info && chain === null) throw new HttpError(404, "NOT_FOUND", "Unknown token: not on Coingecko and not a mint.");

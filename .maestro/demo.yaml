@@ -1,0 +1,62 @@
+# TAILRUNNER demo flow (used by .github/workflows/demo-video.yml via scripts/ci-record-demo.sh)
+#   maestro test -e APP_ID=<android package> .maestro/demo.yaml
+#
+# ALL UI selectors live in the env block below - update them here when the app's copy changes.
+# Text selectors are regexes matching either EN or zh-TW copy. testIDs (id:) are preferred
+# where the app provides them.
+appId: ${APP_ID}
+name: TAILRUNNER demo
+env:
+  SEL_DEMO_BUTTON: "(Try demo wallet|試用示範錢包)"
+  # Something that only appears once the wallet health result is rendered (grade / risk summary)
+  SEL_RESULT_READY: "(.*Grade.*|.*評分.*|.*At risk.*|.*風險金額.*)"
+  # A token row in the result list (testID prefix on each row, e.g. testID={`token-row-${mint}`})
+  SEL_TOKEN_ROW_ID: "token-row-.*"
+  # Something only on the token report screen
+  SEL_REPORT_READY: "(.*Flags.*|.*旗標.*|.*Raw data.*|.*原始數據.*)"
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      text: ${SEL_DEMO_BUTTON}
+    timeout: 30000
+- takeScreenshot: demo-out/01-home
+- tapOn:
+    text: ${SEL_DEMO_BUTTON}
+- extendedWaitUntil:
+    visible:
+      text: ${SEL_RESULT_READY}
+    timeout: 30000
+- waitForAnimationToEnd
+- takeScreenshot: demo-out/02-result
+- swipe:
+    direction: UP
+    duration: 1200
+- swipe:
+    direction: UP
+    duration: 1200
+- takeScreenshot: demo-out/03-scrolled
+- swipe:
+    direction: DOWN
+    duration: 800
+- scrollUntilVisible:
+    element:
+      id: ${SEL_TOKEN_ROW_ID}
+    direction: DOWN
+    timeout: 15000
+- tapOn:
+    id: ${SEL_TOKEN_ROW_ID}
+    index: 0
+- extendedWaitUntil:
+    visible:
+      text: ${SEL_REPORT_READY}
+    timeout: 20000
+- waitForAnimationToEnd
+- takeScreenshot: demo-out/04-report
+- swipe:
+    direction: UP
+    duration: 1500
+- takeScreenshot: demo-out/05-report-scrolled
+- back
+- waitForAnimationToEnd

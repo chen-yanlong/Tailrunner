@@ -51,7 +51,12 @@ export function _resetState() {
 }
 
 function requireAddress(s: string): string {
-  const a = decodeURIComponent(s);
+  let a: string;
+  try {
+    a = decodeURIComponent(s);
+  } catch {
+    a = s;
+  }
   if (!isSolanaAddress(a)) throw new HttpError(400, "INVALID_ADDRESS", "Not a valid Solana address (base58, 32–44 chars).");
   return a;
 }

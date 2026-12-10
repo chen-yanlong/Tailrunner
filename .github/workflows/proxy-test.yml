@@ -1,0 +1,35 @@
+name: proxy-test
+
+on:
+  push:
+    paths:
+      - "proxy/**"
+      - "docs/API.md"
+      - ".github/workflows/proxy-test.yml"
+  pull_request:
+    paths:
+      - "proxy/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: proxy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: proxy/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Typecheck
+        run: |
+          if npm run | grep -qE '^\s+typecheck$'; then npm run typecheck; else npx tsc --noEmit; fi

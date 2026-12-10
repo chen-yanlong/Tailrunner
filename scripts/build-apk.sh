@@ -35,6 +35,11 @@ die() { printf '\033[1;31m[build-apk] ERROR:\033[0m %s\n' "$*" >&2; exit 1; }
 source "$REPO_DIR/scripts/android-env.sh"
 [ -n "${ANDROID_HOME:-}" ] && [ -d "$ANDROID_HOME" ] || die "ANDROID_HOME not set; run scripts/setup-android-sdk.sh"
 export EXPO_NO_TELEMETRY=1 CI="${CI:-1}" NODE_ENV=production
+# repo.reactnative.dev (RN's Maven mirror) is blocked by this container's egress proxy;
+# Maven Central serves the same artifacts. Keep the mirror on GitHub Actions.
+if [ -z "${GITHUB_ACTIONS:-}" ]; then
+  export RCT_REACT_NATIVE_MAVEN_MIRROR_ENABLED="${RCT_REACT_NATIVE_MAVEN_MIRROR_ENABLED:-false}"
+fi
 
 # ---- signing credentials ----
 if [ -z "${KEYSTORE_PATH:-}" ] && [ -f "$KEYSTORE_ENV" ]; then
@@ -95,6 +100,7 @@ start=$(date +%s)
   env "${gradle_env[@]}" ./gradlew assembleRelease \
     -PreactNativeArchitectures="$ABIS" \
     "-Dorg.gradle.jvmargs=-Xmx$GRADLE_XMX -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" \
+    -Dorg.gradle.internal.repository.max.retries=8 -Dorg.gradle.internal.repository.initial.backoff=1000 \
     --max-workers="$GRADLE_WORKERS" --console=plain ${GRADLE_ARGS:-}
 )
 log "gradle finished in $(( $(date +%s) - start ))s"
