@@ -125,7 +125,7 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (t: T) => Promise<R
 }
 
 function rpcFail(e: unknown): never {
-  if (e instanceof RpcError) throw new HttpError(502, "UPSTREAM", "Solana RPC is unavailable, please retry.");
+  if (e instanceof RpcError) throw new HttpError(502, "UPSTREAM", `Solana RPC is unavailable, please retry. (${e.message})`);
   throw e;
 }
 
