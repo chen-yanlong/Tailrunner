@@ -4,34 +4,48 @@
   "mint": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
   "symbol": "SKR",
   "name": "Seeker",
-  "imageUrl": null,
-  "usdPrice": 0.021,
-  "change24hPct": -3.8,
-  "marketCapUsd": 112000000,
-  "fdvUsd": 210000000,
-  "liquidityUsd": 4850000,
-  "volume24hUsd": 6200000,
+  "imageUrl": "https://coin-images.coingecko.com/coins/images/70974/large/seeker-logo.jpg",
+  "usdPrice": 0.00837,
+  "change24hPct": -3.55,
+  "marketCapUsd": 62590000,
+  "fdvUsd": 90220000,
+  "liquidityUsd": 489900,
+  "volume24hUsd": 65560,
   "topPool": {
     "address": "BTkPb28hKR18D5PB9dvMLC5g5Bsu4rHu6LQ717T1iUQz",
     "name": "SKR / USDC",
-    "dex": "meteora",
-    "createdAt": "2026-01-24T12:00:00.000Z",
-    "ageDays": 320
+    "dex": "orca",
+    "createdAt": "2026-01-20T12:00:00.000Z",
+    "ageDays": 324
   },
   "holders": {
-    "count": 168400,
-    "top10Pct": 28.2
+    "count": 46215,
+    "top10Pct": 61.45
   },
   "authorities": {
     "mint": "FMNn5sorEBbEoGQGrh7y3xSbYGt116F12FpL2VTsohiw",
     "freeze": null,
     "known": true
   },
-  "gtScore": 81.7,
+  "gtScore": 68,
   "verified": true,
-  "score": 100,
+  "score": 80,
   "level": "safe",
   "flags": [
+    {
+      "code": "TOP10_CONCENTRATION_HIGH",
+      "severity": "high",
+      "penalty": 20,
+      "title": {
+        "en": "Top 10 holders own most supply",
+        "zh": "前十大持有者握有過半籌碼"
+      },
+      "detail": {
+        "en": "The top 10 wallets hold 61.5% of the supply — a few sellers can dump the price.",
+        "zh": "前十大持有者握有 61.5% 的供應量，少數人一賣價格就可能崩。"
+      },
+      "value": 61.45
+    },
     {
       "code": "MINT_AUTHORITY_ACTIVE",
       "severity": "info",

@@ -2,13 +2,13 @@
   "dataMode": "demo",
   "generatedAt": "2026-12-10T12:00:00.000Z",
   "address": "5dHFq4qURU3TohUrJ1LxrphnN27Ys22tGnQF3T261Pe5",
-  "score": 69,
+  "score": 67,
   "grade": "C",
   "summary": {
     "tokenCount": 10,
     "analyzedCount": 10,
     "skippedCount": 0,
-    "totalUsd": 6111.68,
+    "totalUsd": 5854.73,
     "dangerCount": 2,
     "cautionCount": 3,
     "unknownCount": 1,
@@ -27,9 +27,9 @@
       "score": 0,
       "level": "danger",
       "topFlags": [
+        "HONEYPOT",
         "MINT_AUTHORITY_ACTIVE",
-        "FREEZE_AUTHORITY_ACTIVE",
-        "LOW_LIQUIDITY"
+        "FREEZE_AUTHORITY_ACTIVE"
       ]
     },
     {
@@ -150,9 +150,9 @@
       "symbol": "BONK",
       "name": "Bonk",
       "imageUrl": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg",
-      "amount": 25000000,
-      "usdPrice": 0.0000215,
-      "usdValue": 537.5,
+      "amount": 250000000,
+      "usdPrice": 0.00000188,
+      "usdValue": 470,
       "change24hPct": -6.2,
       "score": 90,
       "level": "safe",
@@ -164,15 +164,15 @@
       "mint": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
       "symbol": "SKR",
       "name": "Seeker",
-      "imageUrl": null,
+      "imageUrl": "https://coin-images.coingecko.com/coins/images/70974/large/seeker-logo.jpg",
       "amount": 15000,
-      "usdPrice": 0.021,
-      "usdValue": 315,
-      "change24hPct": -3.8,
-      "score": 100,
+      "usdPrice": 0.00837,
+      "usdValue": 125.55,
+      "change24hPct": -3.55,
+      "score": 80,
       "level": "safe",
       "topFlags": [
-        "VERIFIED_ASSET"
+        "TOP10_CONCENTRATION_HIGH"
       ]
     }
   ],

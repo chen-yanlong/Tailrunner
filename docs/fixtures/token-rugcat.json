@@ -33,6 +33,20 @@
   "level": "danger",
   "flags": [
     {
+      "code": "HONEYPOT",
+      "severity": "high",
+      "penalty": 50,
+      "title": {
+        "en": "Honeypot detected",
+        "zh": "疑似貔貅盤"
+      },
+      "detail": {
+        "en": "GeckoTerminal flags this token as a honeypot — buying works but selling may be blocked.",
+        "zh": "GeckoTerminal 將這個代幣標記為貔貅盤：買得進去，但可能賣不出來。"
+      },
+      "value": "yes"
+    },
+    {
       "code": "MINT_AUTHORITY_ACTIVE",
       "severity": "high",
       "penalty": 25,
