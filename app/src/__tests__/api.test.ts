@@ -1,4 +1,4 @@
-import { ApiError, createMockClient, createRemoteClient, kindFromStatus, mapHttpError, toApiError } from '../api/client';
+import { ApiError, createMockClient, createRemoteClient, kindFromStatus, mapHttpError, toApiError, withDemoWallet } from '../api/client';
 import wallet from '../mock/wallet.json';
 
 const ADDR = '5dHFq4qURU3TohUrJ1LxrphnN27Ys22tGnQF3T261Pe5';
@@ -72,5 +72,24 @@ describe('API client', () => {
     expect(other.level).toBe('unknown');
     expect(other.flags[0].code).toBe('NO_MARKET_DATA');
     expect((await m.skr()).symbol).toBe('SKR');
+  });
+});
+
+describe('withDemoWallet', () => {
+  it('serves the demo address from the demo client and everything else from the inner client', async () => {
+    const calls: string[] = [];
+    const fake = (tag: string) =>
+      ({
+        mode: 'remote',
+        health: async () => ({}) as never,
+        wallet: async (a: string) => (calls.push(`${tag}:${a}`), { address: a } as never),
+        token: async () => ({}) as never,
+        skr: async () => ({}) as never,
+        seeker: async () => ({}) as never,
+      }) as const;
+    const c = withDemoWallet(fake('live'), fake('demo'), 'DEMO');
+    await c.wallet('DEMO');
+    await c.wallet('OTHER');
+    expect(calls).toEqual(['demo:DEMO', 'live:OTHER']);
   });
 });

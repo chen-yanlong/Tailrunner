@@ -1,0 +1,157 @@
+name: e2e
+
+# End-to-end on an x86_64 emulator: TAILRUNNER (x86_64 release build, debug-signed when no
+# keystore secrets) + Solana Mobile Fake Wallet (MWA reference wallet, built from source),
+# Maestro flows in .maestro/e2e/ (demo wallet, paste/live, MWA connect + sign proof), plus the
+# demo-cut video (.maestro/demo-cut.yaml -> demo.mp4).
+#
+# Results (screenshots, mp4s, logcat, summary.md) are force-pushed as an orphan commit to the
+# `ci-results` branch, so they can be read with `git fetch origin ci-results` (no token needed).
+#
+# Trigger: push to branch `e2e`, or workflow_dispatch.
+
+on:
+  push:
+    branches: [e2e]
+  workflow_dispatch:
+    inputs:
+      demo:
+        description: "Also record the demo-cut video (1/0)"
+        default: "1"
+        required: false
+      flows:
+        description: "Space-separated flows from .maestro/e2e (empty = all)"
+        default: ""
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Solana Mobile MWA repo commit that provides android/fakewallet (pinned for reproducibility)
+  MWA_REPO: https://github.com/solana-mobile/mobile-wallet-adapter.git
+  MWA_REF: 738110b43131c604b61b1d099bfe91c22ecb367c
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ABIS: x86_64
+      GRADLE_XMX: 6g
+      GRADLE_WORKERS: "4"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Gradle cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-e2e-${{ runner.os }}-${{ hashFiles('app/package-lock.json') }}-${{ env.MWA_REF }}
+          restore-keys: |
+            gradle-e2e-${{ runner.os }}-
+            gradle-${{ runner.os }}-
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/node_modules/@angular "$AGENT_TOOLSDIRECTORY/CodeQL" || true
+          df -h /
+
+      - name: Android SDK packages
+        env:
+          SKIP_JDK: "1"
+        run: bash scripts/setup-android-sdk.sh
+
+      - name: Signing mode
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+          else
+            echo "ALLOW_UNSIGNED=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build TAILRUNNER x86_64 APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'tailrunner' }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || secrets.KEYSTORE_PASSWORD }}
+        run: |
+          set -o pipefail
+          bash scripts/build-apk.sh 2>&1 | tee "$RUNNER_TEMP/build-app.txt"
+          echo "APK_PATH=$(tail -1 "$RUNNER_TEMP/build-app.txt")" >> "$GITHUB_ENV"
+          rm -f "$RUNNER_TEMP/release.keystore"
+
+      - name: Build Solana Mobile Fake Wallet
+        run: |
+          set -o pipefail
+          git init -q "$RUNNER_TEMP/mwa" && cd "$RUNNER_TEMP/mwa"
+          git remote add origin "$MWA_REPO"
+          git fetch -q --depth 1 origin "$MWA_REF" && git checkout -q FETCH_HEAD
+          cd android
+          printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
+          ./gradlew :fakewallet:assembleV1Debug --no-daemon --console=plain 2>&1 | tee "$RUNNER_TEMP/build-fakewallet.txt"
+          FW="$(ls fakewallet/build/outputs/apk/v1/debug/*.apk | head -1)"
+          ls -la "$FW"
+          echo "FAKEWALLET_APK=$FW" >> "$GITHUB_ENV"
+
+      - name: Install Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run e2e flows on emulator
+        id: emu
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          DEMO: ${{ github.event.inputs.demo || '1' }}
+          FLOWS: ${{ github.event.inputs.flows }}
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          ram-size: 4096M
+          disk-size: 6000M
+          disable-animations: false
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          script: bash scripts/ci-e2e.sh
+
+      - name: Publish results to ci-results branch
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/ci-publish-results.sh
+
+      - name: Fail if any flow failed
+        if: always()
+        run: |
+          cat e2e-out/status.txt || true
+          ! grep -qE 'FAIL|NOT RUN' e2e-out/status.txt

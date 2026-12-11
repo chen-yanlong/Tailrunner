@@ -1,0 +1,145 @@
+# Demo-cut: one continuous take following docs/DEMO-SCRIPT.md, with pauses so a viewer can read.
+# Recorded by scripts/ci-e2e.sh (DEMO=1) into demo.mp4 (<= 3:00 incl. 2 s title card).
+# Pause = wait for an element that never appears, optional, so it always waits the full timeout.
+appId: ${APP_ID}
+name: demo-cut
+env:
+  LIVE_ADDRESS: DpBBXsawkaF88YGeV38sLqQnMY7QPED77NVJ2JqdKLSs
+  NEVER: "__pause__"
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Connect wallet"
+    timeout: 60000
+- extendedWaitUntil: { visible: "${NEVER}", timeout: 3000 }
+  optional: true
+# 0:15 Connect wallet -> MWA -> Fake Wallet approve
+- tapOn: "Connect wallet"
+- extendedWaitUntil:
+    visible:
+      id: ".*btn_authorize"
+    timeout: 45000
+- extendedWaitUntil: { visible: "${NEVER}", timeout: 2500 }
+  optional: true
+- tapOn:
+    id: ".*btn_authorize"
+- extendedWaitUntil:
+    visible: "Sign proof of scan"
+    timeout: 90000
+- extendedWaitUntil: { visible: "${NEVER}", timeout: 2000 }
+  optional: true
+- back
+- extendedWaitUntil:
+    visible: "(?i)connected"
+    timeout: 15000
+- extendedWaitUntil: { visible: "${NEVER}", timeout: 1500 }
+  optional: true
+# 0:40 wallet result (demo wallet holds the risky tokens)
+- scrollUntilVisible:
+    element: ".*Try demo wallet.*"
+    direction: DOWN
+    timeout: 10000
+- tapOn: ".*Try demo wallet.*"
+- extendedWaitUntil:
+    visible: "at risk"
+    timeout: 60000
+- extendedWaitUntil: { visible: "${NEVER}", timeout: 3000 }
+  optional: true
+- swipe:
+    direction: UP
+    duration: 1500
+- extendedWaitUntil: { visible: "${NEVER}", timeout: 2500 }
+  optional: true
+- swipe:
+    direction: DOWN
+    duration: 1200
+- scrollUntilVisible:
+    element:
+      id: "token-row-.*"
+    direction: DOWN
+    timeout: 15000
+# 1:15 danger token report
+- tapOn:
+    id: "token-row-.*"
+    index: 0
+- extendedWaitUntil:
+    visible: "(?i)findings"
+    timeout: 30000
+- extendedWaitUntil: { visible: "${NEVER}", timeout: 3000 }
+  optional: true
+- swipe:
+    direction: UP
+    duration: 1800
+- extendedWaitUntil: { visible: "${NEVER}", timeout: 3000 }
+  optional: true
+- swipe:
+    direction: DOWN
+    duration: 1200
+- tapOn: "Switch to Traditional Chinese"
+- extendedWaitUntil:
+    visible: "檢查結果"
+    timeout: 10000
+- extendedWaitUntil: { visible: "${NEVER}", timeout: 3000 }
+  optional: true
+- tapOn: "切換為英文"
+- extendedWaitUntil:
+    visible: "(?i)findings"
+    timeout: 10000
+- extendedWaitUntil: { visible: "${NEVER}", timeout: 1500 }
+  optional: true
+# 1:55 back -> verified token (USDC)
+- back
+- extendedWaitUntil:
+    visible: "at risk"
+    timeout: 15000
+- scrollUntilVisible:
+    element:
+      id: "token-row-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    direction: DOWN
+    timeout: 20000
+    optional: true
+- tapOn:
+    id: "token-row-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    optional: true
+- extendedWaitUntil: { visible: "${NEVER}", timeout: 3500 }
+  optional: true
+- back
+# 2:35 Sign proof of scan
+- back
+- extendedWaitUntil:
+    visible: "Scan my wallet"
+    timeout: 15000
+- tapOn: "Scan my wallet"
+- extendedWaitUntil:
+    visible: "Sign proof of scan"
+    timeout: 90000
+- extendedWaitUntil: { visible: "${NEVER}", timeout: 1500 }
+  optional: true
+- tapOn: "Sign proof of scan"
+- extendedWaitUntil:
+    visible:
+      id: ".*btn_authorize"
+    timeout: 45000
+- extendedWaitUntil: { visible: "${NEVER}", timeout: 2000 }
+  optional: true
+- tapOn:
+    id: ".*btn_authorize"
+- extendedWaitUntil:
+    visible: ".*signature verified.*"
+    timeout: 45000
+- extendedWaitUntil: { visible: "${NEVER}", timeout: 3000 }
+  optional: true
+# 2:50 paste any address -> live result
+- back
+- extendedWaitUntil:
+    visible: "Paste a Solana address"
+    timeout: 15000
+- tapOn: "Paste a Solana address"
+- inputText: ${LIVE_ADDRESS}
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "at risk"
+    timeout: 90000
+- extendedWaitUntil: { visible: "${NEVER}", timeout: 3000 }
+  optional: true

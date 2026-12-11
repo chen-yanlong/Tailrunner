@@ -2,7 +2,7 @@ import * as Clipboard from 'expo-clipboard';
 import { useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { api } from '../../api/client';
+import { api, demoApi } from '../../api/client';
 import type { TokenReport } from '../../api/types';
 import { DemoBanner } from '../../components/DemoBanner';
 import { ErrorState } from '../../components/ErrorState';
@@ -24,9 +24,10 @@ import { useAsync } from '../../lib/useAsync';
 import { alpha, colors, levelColor, radius } from '../../theme';
 
 export default function TokenScreen() {
-  const { mint } = useLocalSearchParams<{ mint: string }>();
+  const { mint, demo } = useLocalSearchParams<{ mint: string; demo?: string }>();
   const { t } = useI18n();
-  const { data, error, loading, reload } = useAsync(() => api.token(mint), [mint]);
+  // Tokens opened from the demo wallet use the bundled sample reports (their mints may not exist on-chain).
+  const { data, error, loading, reload } = useAsync(() => (demo === '1' ? demoApi : api).token(mint), [mint, demo]);
   return (
     <Screen>
       <View style={{ paddingHorizontal: 16 }}>

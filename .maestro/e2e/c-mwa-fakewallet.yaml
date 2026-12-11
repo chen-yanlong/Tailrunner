@@ -1,0 +1,50 @@
+# Flow (c): Connect wallet (MWA) -> Fake Wallet authorize -> scan my wallet -> Sign proof of scan
+#           -> Fake Wallet sign approval -> signature verified
+appId: ${APP_ID}
+name: c-mwa-fakewallet
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Connect wallet"
+    timeout: 60000
+- takeScreenshot: c-01-home
+- tapOn: "Connect wallet"
+# Fake Wallet authorize screen
+- extendedWaitUntil:
+    visible:
+      id: ".*btn_authorize"
+    timeout: 45000
+- waitForAnimationToEnd
+- takeScreenshot: c-02-fakewallet-authorize
+- tapOn:
+    id: ".*btn_authorize"
+# back in TAILRUNNER: connect() navigates straight to the own-wallet scan
+- extendedWaitUntil:
+    visible: "Sign proof of scan"
+    timeout: 90000
+- takeScreenshot: c-03-own-wallet-scan
+- back
+- extendedWaitUntil:
+    visible: "(?i)connected"
+    timeout: 15000
+- assertVisible: "Scan my wallet"
+- takeScreenshot: c-04-home-connected
+- tapOn: "Scan my wallet"
+- extendedWaitUntil:
+    visible: "Sign proof of scan"
+    timeout: 90000
+- tapOn: "Sign proof of scan"
+# Fake Wallet sign-message approval
+- extendedWaitUntil:
+    visible:
+      id: ".*btn_authorize"
+    timeout: 45000
+- waitForAnimationToEnd
+- takeScreenshot: c-05-fakewallet-sign
+- tapOn:
+    id: ".*btn_authorize"
+- extendedWaitUntil:
+    visible: ".*signature verified.*"
+    timeout: 45000
+- takeScreenshot: c-06-signature-verified

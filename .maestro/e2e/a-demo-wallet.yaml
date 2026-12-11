@@ -1,0 +1,63 @@
+# Flow (a): Home -> Try demo wallet -> result -> scroll -> danger token report -> 中/EN toggle -> back
+appId: ${APP_ID}
+name: a-demo-wallet
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: ".*Try demo wallet.*"
+    timeout: 60000
+- takeScreenshot: a-01-home
+- tapOn: ".*Try demo wallet.*"
+- extendedWaitUntil:
+    visible: "at risk"
+    timeout: 60000
+- assertVisible: "(?i)demo data"
+- waitForAnimationToEnd
+- takeScreenshot: a-02-result
+- swipe:
+    direction: UP
+    duration: 1200
+- swipe:
+    direction: UP
+    duration: 1200
+- takeScreenshot: a-03-scrolled
+- swipe:
+    direction: DOWN
+    duration: 800
+- swipe:
+    direction: DOWN
+    duration: 800
+- scrollUntilVisible:
+    element:
+      id: "token-row-.*"
+    direction: DOWN
+    timeout: 20000
+# Tokens are sorted danger first, so the first row must be a DANGER token
+- tapOn:
+    id: "token-row-.*"
+    index: 0
+- extendedWaitUntil:
+    visible: "(?i)findings"
+    timeout: 30000
+- assertVisible: "High risk.*"
+- waitForAnimationToEnd
+- takeScreenshot: a-04-danger-report
+- tapOn: "Switch to Traditional Chinese"
+- extendedWaitUntil:
+    visible: "檢查結果"
+    timeout: 10000
+- takeScreenshot: a-05-report-zh
+- tapOn: "切換為英文"
+- extendedWaitUntil:
+    visible: "(?i)findings"
+    timeout: 10000
+- swipe:
+    direction: UP
+    duration: 1500
+- takeScreenshot: a-06-report-scrolled
+- back
+- extendedWaitUntil:
+    visible: "at risk"
+    timeout: 15000
+- takeScreenshot: a-07-back-to-result

@@ -9,7 +9,7 @@ const rawApi = (process.env.EXPO_PUBLIC_API_URL ?? '').trim() || DEFAULT_API_URL
 export const API_URL: string | null = rawApi.toLowerCase() === 'mock' ? null : rawApi.replace(/\/+$/, '');
 export const USE_MOCK = API_URL === null;
 
-/** Wallet loaded by "Try demo wallet" (the proxy's DEMO_WALLET_ADDRESS; proxy + mocks return demo data for it). */
+/** Wallet loaded by "Try demo wallet". Always served from the bundled fixtures (see withDemoWallet in api/client). */
 export const DEMO_WALLET =
   (process.env.EXPO_PUBLIC_DEMO_WALLET ?? '').trim() || '5dHFq4qURU3TohUrJ1LxrphnN27Ys22tGnQF3T261Pe5';
 

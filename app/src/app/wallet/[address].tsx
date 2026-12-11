@@ -40,7 +40,8 @@ export default function WalletScreen() {
   const [filter, setFilter] = useState<LevelFilter>('all');
 
   const tokens = useMemo(() => (data ? filterTokens(sortTokens(data.tokens), filter) : []), [data, filter]);
-  const openToken = (tk: TokenSummary) => router.push({ pathname: '/token/[mint]', params: { mint: tk.mint } });
+  const openToken = (tk: TokenSummary) =>
+    router.push({ pathname: '/token/[mint]', params: data?.dataMode === 'demo' ? { mint: tk.mint, demo: '1' } : { mint: tk.mint } });
 
   return (
     <Screen>

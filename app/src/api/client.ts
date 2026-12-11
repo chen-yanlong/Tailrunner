@@ -1,4 +1,4 @@
-import { API_URL, REQUEST_TIMEOUT_MS } from '../config';
+import { API_URL, DEMO_WALLET, REQUEST_TIMEOUT_MS } from '../config';
 import { mockHealth, mockSeeker, mockSkr, mockToken, mockWallet } from '../mock';
 import { isValidSolanaAddress } from '../lib/address';
 import type { ApiErrorCode, Health, SeekerCheck, SkrCard, TokenReport, WalletReport } from './types';
@@ -113,4 +113,15 @@ export function createMockClient(latencyMs = 700): ApiClient {
   };
 }
 
-export const api: ApiClient = API_URL ? createRemoteClient(API_URL) : createMockClient();
+/** Bundled sample data behind "Try demo wallet" (and the token reports opened from it). */
+export const demoApi: ApiClient = createMockClient(500);
+
+/**
+ * The demo wallet always comes from the bundled fixtures: a live proxy (CoinGecko key set) scans
+ * DEMO_WALLET as a real, empty address, which would leave "Try demo wallet" with nothing to show.
+ */
+export function withDemoWallet(inner: ApiClient, demo: ApiClient = demoApi, demoAddress: string = DEMO_WALLET): ApiClient {
+  return { ...inner, wallet: (a) => (a === demoAddress ? demo.wallet(a) : inner.wallet(a)) };
+}
+
+export const api: ApiClient = API_URL ? withDemoWallet(createRemoteClient(API_URL)) : createMockClient();
