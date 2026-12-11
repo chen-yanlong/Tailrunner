@@ -29,6 +29,16 @@ log "app $APP_ID from $APK_PATH"
 adb wait-for-device
 adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 1; done'
 adb shell input keyevent 82 || true
+# CI emulators often show "Pixel Launcher/System UI isn't responding" right after boot: hide
+# ANR/crash dialogs and give the system time to settle before the first flow.
+adb shell settings put global hide_error_dialogs 1 || true
+adb shell settings put secure anr_show_background 0 || true
+sleep "${SETTLE_SECONDS:-45}"
+dismiss_anr() {
+  if adb shell dumpsys window 2>/dev/null | grep -qE "Application Not Responding|mCurrentFocus=.*Error"; then
+    log "dismissing ANR dialog"; adb shell input keyevent KEYCODE_BACK || true
+  fi
+}
 adb shell settings put system show_touches 1 || true
 adb shell settings put global stay_on_while_plugged_in 7 || true
 adb shell svc power stayon true || true
@@ -90,6 +100,7 @@ run_flow() { # $1 = flow file, $2 = name
   marker="$(mktemp)"
   log "=== flow $name ==="
   adb logcat -c || true
+  dismiss_anr
   rec_start "$name"
   local t0=$(date +%s)
   maestro test -e APP_ID="$APP_ID" \

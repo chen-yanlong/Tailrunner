@@ -4,6 +4,12 @@ name: a-demo-wallet
 ---
 - launchApp:
     clearState: true
+# dismiss a system "isn't responding" dialog if the emulator shows one
+- runFlow:
+    when:
+      visible: ".*isn't responding.*"
+    commands:
+      - tapOn: "Wait"
 - extendedWaitUntil:
     visible: ".*Try demo wallet.*"
     timeout: 60000

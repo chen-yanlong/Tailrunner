@@ -6,6 +6,12 @@ env:
 ---
 - launchApp:
     clearState: true
+# dismiss a system "isn't responding" dialog if the emulator shows one
+- runFlow:
+    when:
+      visible: ".*isn't responding.*"
+    commands:
+      - tapOn: "Wait"
 - extendedWaitUntil:
     visible: "Paste a Solana address"
     timeout: 60000
