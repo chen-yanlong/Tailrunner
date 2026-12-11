@@ -159,4 +159,4 @@ jobs:
         if: always()
         run: |
           cat e2e-out/status.txt || true
-          ! grep -qE 'FAIL|NOT RUN' e2e-out/status.txt
+          ! grep -v informational e2e-out/status.txt | grep -qE 'FAIL|NOT RUN'

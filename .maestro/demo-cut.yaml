@@ -14,20 +14,21 @@ env:
     when:
       visible: ".*isn't responding.*"
     commands:
-      - tapOn: "Wait"
+      - tapOn: { text: "Wait", waitToSettleTimeoutMs: 500 }
 - extendedWaitUntil:
     visible: "Connect wallet"
     timeout: 60000
 - extendedWaitUntil: { visible: "${NEVER}", timeout: 3000, optional: true }
 # 0:15 Connect wallet -> MWA -> Fake Wallet approve
-- tapOn: "Connect wallet"
+- tapOn: { text: "Connect wallet", waitToSettleTimeoutMs: 500 }
 - extendedWaitUntil:
     visible:
       id: ".*btn_authorize"
     timeout: 45000
-- extendedWaitUntil: { visible: "${NEVER}", timeout: 2500, optional: true }
+- extendedWaitUntil: { visible: "${NEVER}", timeout: 1000, optional: true }
 - tapOn:
     id: ".*btn_authorize"
+    waitToSettleTimeoutMs: 500
 - extendedWaitUntil:
     visible: "Sign proof of scan"
     timeout: 90000
@@ -42,7 +43,8 @@ env:
     element: ".*Try demo wallet.*"
     direction: DOWN
     timeout: 10000
-- tapOn: ".*Try demo wallet.*"
+    waitToSettleTimeoutMs: 500
+- tapOn: { text: ".*Try demo wallet.*", waitToSettleTimeoutMs: 500 }
 - extendedWaitUntil:
     visible: "at risk"
     timeout: 60000
@@ -59,10 +61,12 @@ env:
       id: "token-row-.*"
     direction: DOWN
     timeout: 15000
+    waitToSettleTimeoutMs: 500
 # 1:15 danger token report
 - tapOn:
     id: "token-row-.*"
     index: 0
+    waitToSettleTimeoutMs: 500
 - extendedWaitUntil:
     visible: "(?i)findings"
     timeout: 30000
@@ -74,12 +78,12 @@ env:
 - swipe:
     direction: DOWN
     duration: 1200
-- tapOn: "Switch to Traditional Chinese"
+- tapOn: { text: "Switch to Traditional Chinese", waitToSettleTimeoutMs: 500 }
 - extendedWaitUntil:
     visible: "檢查結果"
     timeout: 10000
 - extendedWaitUntil: { visible: "${NEVER}", timeout: 3000, optional: true }
-- tapOn: "切換為英文"
+- tapOn: { text: "切換為英文", waitToSettleTimeoutMs: 500 }
 - extendedWaitUntil:
     visible: "(?i)findings"
     timeout: 10000
@@ -94,10 +98,12 @@ env:
       id: "token-row-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
     direction: DOWN
     timeout: 20000
+    waitToSettleTimeoutMs: 500
     optional: true
 - tapOn:
     id: "token-row-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
     optional: true
+    waitToSettleTimeoutMs: 500
 - extendedWaitUntil: { visible: "${NEVER}", timeout: 3500, optional: true }
 - back
 # 2:35 Sign proof of scan
@@ -105,19 +111,20 @@ env:
 - extendedWaitUntil:
     visible: "Scan my wallet"
     timeout: 15000
-- tapOn: "Scan my wallet"
+- tapOn: { text: "Scan my wallet", waitToSettleTimeoutMs: 500 }
 - extendedWaitUntil:
     visible: "Sign proof of scan"
     timeout: 90000
 - extendedWaitUntil: { visible: "${NEVER}", timeout: 1500, optional: true }
-- tapOn: "Sign proof of scan"
+- tapOn: { text: "Sign proof of scan", waitToSettleTimeoutMs: 500 }
 - extendedWaitUntil:
     visible:
       id: ".*btn_authorize"
     timeout: 45000
-- extendedWaitUntil: { visible: "${NEVER}", timeout: 2000, optional: true }
+- extendedWaitUntil: { visible: "${NEVER}", timeout: 1000, optional: true }
 - tapOn:
     id: ".*btn_authorize"
+    waitToSettleTimeoutMs: 500
 - extendedWaitUntil:
     visible: ".*signature verified.*"
     timeout: 45000
@@ -127,7 +134,7 @@ env:
 - extendedWaitUntil:
     visible: "Paste a Solana address"
     timeout: 15000
-- tapOn: "Paste a Solana address"
+- tapOn: { text: "Paste a Solana address", waitToSettleTimeoutMs: 500 }
 - inputText: ${LIVE_ADDRESS}
 - pressKey: Enter
 - extendedWaitUntil:

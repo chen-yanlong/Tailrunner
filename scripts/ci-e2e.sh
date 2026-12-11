@@ -95,8 +95,8 @@ collect_shots() { # $1 = marker file, $2 = dest
   done
 }
 
-run_flow() { # $1 = flow file, $2 = name
-  local flow="$1" name="$2" marker rc
+run_flow() { # $1 = flow file, $2 = name, $3 = status suffix (e.g. "(informational)")
+  local flow="$1" name="$2" suffix="${3:-}" marker rc
   marker="$(mktemp)"
   log "=== flow $name ==="
   adb logcat -c || true
@@ -123,7 +123,7 @@ run_flow() { # $1 = flow file, $2 = name
     rm -rf "$OUT/logs/debug-$name"
   fi
   sed -i 's/\x1b\[[0-9;]*[A-Za-z]//g' "$OUT/logs/$name-maestro.txt" || true
-  if [ "$rc" = 0 ]; then echo "$name PASS ${dt}s" >> "$OUT/status.txt"; else echo "$name FAIL ${dt}s (maestro rc=$rc)" >> "$OUT/status.txt"; fi
+  if [ "$rc" = 0 ]; then echo "$name PASS ${dt}s $suffix" >> "$OUT/status.txt"; else echo "$name FAIL ${dt}s (maestro rc=$rc) $suffix" >> "$OUT/status.txt"; fi
   rm -f "$marker"
   # leave the wallet app closed between flows
   [ -n "${FW_ID:-}" ] && adb shell am force-stop "$FW_ID" || true
@@ -133,6 +133,12 @@ FLOWS="${FLOWS:-$(cd .maestro/e2e && ls *.yaml | sed 's/\.yaml$//' | tr '\n' ' '
 for f in $FLOWS; do
   run_flow ".maestro/e2e/$f.yaml" "$f"
 done
+
+if [ "${PROBES:-1}" = 1 ]; then
+  for p in .maestro/probe/*.yaml; do
+    [ -f "$p" ] && run_flow "$p" "probe-$(basename "$p" .yaml)" "(informational)"
+  done
+fi
 
 if [ "${DEMO:-0}" = 1 ]; then
   [ -n "${FW_ID:-}" ] && adb shell pm clear "$FW_ID" >/dev/null 2>&1 || true

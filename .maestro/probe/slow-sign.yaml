@@ -1,0 +1,39 @@
+# Informational probe (does not fail CI): approve the sign request only after ~15 s in the wallet,
+# like a user who reads the request. On Android 14 the backgrounded dApp process is frozen by the
+# cached-apps freezer ~10 s after the wallet comes to front; this shows whether signing survives it.
+appId: ${APP_ID}
+name: probe-slow-sign
+---
+- launchApp:
+    clearState: true
+- runFlow:
+    when:
+      visible: ".*isn't responding.*"
+    commands:
+      - tapOn: "Wait"
+- extendedWaitUntil:
+    visible: "Connect wallet"
+    timeout: 60000
+- tapOn: "Connect wallet"
+- extendedWaitUntil:
+    visible:
+      id: ".*btn_authorize"
+    timeout: 45000
+- tapOn:
+    id: ".*btn_authorize"
+- extendedWaitUntil:
+    visible: "Sign proof of scan"
+    timeout: 90000
+- tapOn: "Sign proof of scan"
+- extendedWaitUntil:
+    visible:
+      id: ".*btn_authorize"
+    timeout: 45000
+- extendedWaitUntil: { visible: "__pause__", timeout: 15000, optional: true }
+- takeScreenshot: p-01-before-slow-approve
+- tapOn:
+    id: ".*btn_authorize"
+- extendedWaitUntil:
+    visible: ".*signature verified.*"
+    timeout: 45000
+- takeScreenshot: p-02-slow-sign-verified
