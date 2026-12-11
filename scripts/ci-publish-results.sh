@@ -36,7 +36,8 @@ S="$OUT/summary.md"
     echo
     echo "## $n: Maestro steps"
     echo '```'
-    tail -80 "$f"
+    tail -6 "$f"
+    [ -f "$OUT/logs/$n-steps.txt" ] && cat "$OUT/logs/$n-steps.txt"
     echo '```'
     if [ -f "$OUT/logs/$n-logcat.txt" ]; then
       echo

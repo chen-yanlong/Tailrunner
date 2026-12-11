@@ -19,6 +19,7 @@ OUT="$REPO_DIR/e2e-out"
 mkdir -p "$OUT/shots" "$OUT/video" "$OUT/logs"
 : > "$OUT/status.txt"
 
+export MAESTRO_CLI_NO_ANALYTICS=1
 log() { printf '\n[ci-e2e] %s\n' "$*" >&2; }
 
 BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
@@ -107,6 +108,7 @@ run_flow() { # $1 = flow file, $2 = name
   if [ -d "$OUT/logs/debug-$name" ]; then
     find "$OUT/logs/debug-$name" -name '*.png' -exec sh -c 'for f; do cp "$f" "'"$OUT/shots"'/'"$name"'-debug-$(basename "$f")"; done' _ {} + 2>/dev/null || true
     find "$OUT/logs/debug-$name" -name 'maestro.log' -exec sh -c 'tail -400 "$1" > "'"$OUT/logs/$name"'-maestro.log"' _ {} \; 2>/dev/null || true
+    find "$OUT/logs/debug-$name" -name 'maestro.log' -exec sh -c 'grep -E "CliConsoleListener.onCommand(Finished|Failed|Skipped|Warned)" "$1" | sed -E "s/^([0-9:.]+).*onCommand(Finished|Failed|Skipped|Warned): /\\1 /" > "'"$OUT/logs/$name"'-steps.txt"' _ {} \; 2>/dev/null || true
     rm -rf "$OUT/logs/debug-$name"
   fi
   sed -i 's/\x1b\[[0-9;]*[A-Za-z]//g' "$OUT/logs/$name-maestro.txt" || true

@@ -115,7 +115,7 @@ jobs:
           cd android
           printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
           ./gradlew :fakewallet:assembleV1Debug --no-daemon --console=plain 2>&1 | tee "$RUNNER_TEMP/build-fakewallet.txt"
-          FW="$(ls fakewallet/build/outputs/apk/v1/debug/*.apk | head -1)"
+          FW="$(ls "$PWD"/fakewallet/build/outputs/apk/v1/debug/*.apk | head -1)"
           ls -la "$FW"
           echo "FAKEWALLET_APK=$FW" >> "$GITHUB_ENV"
 
@@ -147,7 +147,7 @@ jobs:
           disable-animations: false
           emulator-boot-timeout: 900
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
-          script: bash scripts/ci-e2e.sh
+          script: bash scripts/ci-e2e.sh 2>&1 | tee "$RUNNER_TEMP/build-emulator.txt"
 
       - name: Publish results to ci-results branch
         if: always()
