@@ -13,3 +13,4 @@ app/ios/
 *.apk
 *.aab
 e2e-out/
+ci-preview/
