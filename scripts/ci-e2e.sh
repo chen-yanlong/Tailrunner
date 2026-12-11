@@ -101,7 +101,11 @@ run_flow() { # $1 = flow file, $2 = name, $3 = status suffix (e.g. "(information
   log "=== flow $name ==="
   adb logcat -c || true
   dismiss_anr
+  # start each recording from a clean launcher, not the previous flow's last screen
+  adb shell am force-stop "$APP_ID" || true
+  adb shell input keyevent KEYCODE_HOME || true
   rec_start "$name"
+  date -u +%H:%M:%S.%N > "$OUT/logs/$name-recstart.txt"
   local t0=$(date +%s)
   maestro test -e APP_ID="$APP_ID" \
     --format junit --output "$OUT/logs/$name-junit.xml" \
@@ -143,7 +147,14 @@ fi
 if [ "${DEMO:-0}" = 1 ]; then
   [ -n "${FW_ID:-}" ] && adb shell pm clear "$FW_ID" >/dev/null 2>&1 || true
   run_flow ".maestro/demo-cut.yaml" "demo-cut"
-  bash "$REPO_DIR/scripts/make-demo-video.sh" "$OUT/video" "$OUT/demo.mp4" >&2 || echo "demo-video FAIL" >> "$OUT/status.txt"
+  # trim the lead-in (Maestro start-up) so the video starts ~1 s before the app launches
+  TRIM_START=0
+  launch="$(grep -m1 'Launch app' "$OUT/logs/demo-cut-steps.txt" 2>/dev/null | cut -d' ' -f1)"
+  if [ -n "$launch" ] && [ -f "$OUT/logs/demo-cut-recstart.txt" ]; then
+    TRIM_START="$(awk -v a="$(date -u -d "$launch" +%s.%N)" -v b="$(date -u -d "$(cat "$OUT/logs/demo-cut-recstart.txt")" +%s.%N)" 'BEGIN{t=a-b-1.5; if(t<0)t=0; printf "%.2f", t}')"
+  fi
+  log "demo lead-in trim: ${TRIM_START}s"
+  TRIM_START="$TRIM_START" bash "$REPO_DIR/scripts/make-demo-video.sh" "$OUT/video" "$OUT/demo.mp4" >&2 || echo "demo-video FAIL" >> "$OUT/status.txt"
 fi
 
 log "status:"; cat "$OUT/status.txt" >&2

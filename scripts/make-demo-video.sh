@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build demo.mp4 from the demo-cut screenrecord segments: 2 s title card + segments, capped at 3:00.
-#   scripts/make-demo-video.sh <video-dir> <out.mp4>
+#   [TRIM_START=<s>] scripts/make-demo-video.sh <video-dir> <out.mp4>   (TRIM_START cuts the first segment's head)
 set -euo pipefail
 DIR="$1"; OUT="$2"
 command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg; }
@@ -15,6 +15,7 @@ filter+="drawtext=fontfile=${FONT}:text='Jack in. Scan your tail.':fontcolor=whi
 inputs="[t]"
 i=1
 for s in "${SEGS[@]}"; do
+  if [ "$i" = 1 ] && [ "${TRIM_START:-0}" != 0 ]; then args+=(-ss "$TRIM_START"); fi
   args+=(-i "$s")
   filter+="[$i:v]scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2:color=0x07070B,fps=30,format=yuv420p,setsar=1[v$i];"
   inputs+="[v$i]"
