@@ -35,7 +35,7 @@ fi
 
 # 2. cmdline-tools
 SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-if [ ! -x "$SDKMANAGER" ]; then
+if [ ! -x "$SDKMANAGER" ] || [ "${FORCE_CMDLINE_TOOLS:-0}" = 1 ]; then
   log "installing cmdline-tools build $CMDLINE_TOOLS_BUILD into $ANDROID_HOME"
   tmp="$(mktemp -d)"
   curl -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-${CMDLINE_TOOLS_BUILD}_latest.zip" -o "$tmp/clt.zip"
@@ -64,7 +64,8 @@ for p in "${pkgs[@]}"; do
 done
 if [ "${#missing[@]}" -gt 0 ]; then
   log "installing: ${missing[*]}"
-  yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "${missing[@]}" >/dev/null
+  { yes 2>/dev/null || true; } | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "${missing[@]}" | grep -vE "^\[=* *\]|^ *$" || true
+  for p in "${missing[@]}"; do [ -d "$ANDROID_HOME/${p//;//}" ] || { log "FAILED to install $p"; exit 1; }; done
 fi
 
 log "done. Installed packages:"
