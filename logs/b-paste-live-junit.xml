@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="38.725" timestamp="2026-12-11T07:34:44">
+    <testcase id="b-paste-live" name="b-paste-live" classname="b-paste-live" file=".maestro/e2e/b-paste-live.yaml" time="38.712" timestamp="2026-12-11T07:34:44" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

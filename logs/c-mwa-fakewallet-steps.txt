@@ -1,0 +1,26 @@
+07:35:37.074 Define variables COMPLETED
+07:35:37.627 Apply configuration COMPLETED
+07:35:38.231 Launch app "${APP_ID}" with clear state COMPLETED
+07:35:45.436 Run flow when ".*isn't responding.*" is visible SKIPPED
+07:35:45.569 Assert that "Connect wallet" is visible COMPLETED
+07:35:45.943 Take screenshot c-01-home COMPLETED
+07:35:51.897 Tap on "Connect wallet" COMPLETED
+07:35:53.899 Assert that id: .*btn_authorize is visible COMPLETED
+07:35:56.389 Wait for animation to end COMPLETED
+07:35:56.517 Take screenshot c-02-fakewallet-authorize COMPLETED
+07:36:02.494 Tap on id: .*btn_authorize COMPLETED
+07:36:02.665 Assert that "Sign proof of scan" is visible COMPLETED
+07:36:02.855 Take screenshot c-03-own-wallet-scan COMPLETED
+07:36:03.755 Press back COMPLETED
+07:36:03.879 Assert that "(?i)connected" is visible COMPLETED
+07:36:03.970 Assert that "Scan my wallet" is visible COMPLETED
+07:36:04.167 Take screenshot c-04-home-connected COMPLETED
+07:36:06.858 Tap on "Scan my wallet" COMPLETED
+07:36:06.998 Assert that "Sign proof of scan" is visible COMPLETED
+07:36:10.962 Tap on "Sign proof of scan" COMPLETED
+07:36:11.034 Assert that id: .*btn_authorize is visible COMPLETED
+07:36:11.603 Wait for animation to end COMPLETED
+07:36:11.730 Take screenshot c-05-fakewallet-sign COMPLETED
+07:36:15.800 Tap on id: .*btn_authorize COMPLETED
+07:36:15.939 Assert that ".*signature verified.*" is visible COMPLETED
+07:36:16.168 Take screenshot c-06-signature-verified COMPLETED

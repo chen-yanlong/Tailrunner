@@ -1,0 +1,134 @@
+
+Welcome to Gradle 9.8.2!
+
+Here are the highlights of this release:
+ - Java 27 support
+ - Maven mirror settings reuse
+ - Linked problem locations in build output
+
+For more details see https://docs.gradle.org/9.8.2/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :fakewallet:preBuild UP-TO-DATE
+> Task :fakewallet:preV1DebugBuild UP-TO-DATE
+> Task :fakewallet:mergeV1DebugNativeDebugMetadata NO-SOURCE
+> Task :common:preBuild UP-TO-DATE
+> Task :common:preDebugBuild UP-TO-DATE
+> Task :common:generateDebugResources
+> Task :common:packageDebugResources
+> Task :common:processDebugNavigationResources
+> Task :common:javaPreCompileDebug
+> Task :common:parseDebugLocalResources
+> Task :fakewallet:dataBindingMergeDependencyArtifactsV1Debug
+> Task :fakewallet:generateV1DebugResValues
+> Task :fakewallet:generateV1DebugResources
+> Task :walletlib:preBuild UP-TO-DATE
+> Task :walletlib:preDebugBuild UP-TO-DATE
+> Task :walletlib:generateDebugResources
+> Task :common:generateDebugRFile
+> Task :walletlib:packageDebugResources
+> Task :common:compileDebugKotlin NO-SOURCE
+> Task :common:compileDebugJavaWithJavac
+> Task :common:bundleLibCompileToJarDebug
+> Task :fakewallet:packageV1DebugResources
+> Task :walletlib:processDebugNavigationResources
+> Task :fakewallet:processV1DebugNavigationResources
+> Task :walletlib:parseDebugLocalResources
+> Task :walletlib:generateDebugRFile
+> Task :fakewallet:parseV1DebugLocalResources
+> Task :fakewallet:generateSafeArgsV1Debug
+> Task :fakewallet:generateV1DebugBuildConfig
+> Task :walletlib:compileDebugKotlin NO-SOURCE
+> Task :fakewallet:generateV1DebugRFile
+> Task :walletlib:javaPreCompileDebug
+> Task :fakewallet:javaPreCompileV1Debug
+> Task :fakewallet:mergeV1DebugResources
+
+> Task :walletlib:compileDebugJavaWithJavac
+/home/runner/work/_temp/mwa/android/walletlib/src/main/java/com/solana/mobilewalletadapter/walletlib/protocol/MobileWalletAdapterServer.java:78: warning: [removal] METHOD_SIGN_TRANSACTIONS in ProtocolContract has been deprecated and marked for removal
+                case ProtocolContract.METHOD_SIGN_TRANSACTIONS:
+                                     ^
+/home/runner/work/_temp/mwa/android/walletlib/src/main/java/com/solana/mobilewalletadapter/walletlib/protocol/MobileWalletAdapterServer.java:83: warning: [removal] METHOD_SIGN_TRANSACTIONS in ProtocolContract has been deprecated and marked for removal
+                                ProtocolContract.METHOD_SIGN_TRANSACTIONS +
+                                                ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+2 warnings
+
+> Task :fakewallet:dataBindingGenBaseClassesV1Debug
+> Task :common:generateDebugAssets UP-TO-DATE
+> Task :common:mergeDebugAssets
+> Task :walletlib:bundleLibCompileToJarDebug
+> Task :fakewallet:generateV1DebugAssets UP-TO-DATE
+> Task :walletlib:generateDebugAssets UP-TO-DATE
+> Task :walletlib:mergeDebugAssets
+> Task :fakewallet:mergeV1DebugAssets
+> Task :fakewallet:compressV1DebugAssets
+> Task :fakewallet:generateV1DebugGlobalSynthetics
+> Task :fakewallet:desugarV1DebugFileDependencies
+> Task :fakewallet:checkV1DebugDuplicateClasses
+> Task :common:bundleLibRuntimeToDirDebug
+> Task :walletlib:bundleLibRuntimeToDirDebug
+> Task :common:mapDebugSourceSetPaths
+> Task :common:compileDebugLibraryResources
+> Task :common:writeDebugAarMetadata
+> Task :walletlib:writeDebugAarMetadata
+> Task :fakewallet:checkV1DebugAarMetadata
+> Task :fakewallet:mapV1DebugSourceSetPaths
+> Task :fakewallet:compileV1DebugNavigationResources
+> Task :fakewallet:createV1DebugCompatibleScreenManifests
+> Task :common:extractDeepLinksDebug
+> Task :common:processDebugManifest
+> Task :fakewallet:extractDeepLinksV1Debug
+> Task :walletlib:extractDeepLinksDebug
+> Task :walletlib:processDebugManifest
+> Task :fakewallet:processV1DebugMainManifest
+> Task :fakewallet:processV1DebugManifest
+> Task :fakewallet:processV1DebugManifestForPackage
+> Task :walletlib:mapDebugSourceSetPaths
+> Task :walletlib:compileDebugLibraryResources
+> Task :fakewallet:mergeLibDexV1Debug
+> Task :common:compressDebugJavaRes NO-SOURCE
+> Task :walletlib:compressDebugJavaRes NO-SOURCE
+> Task :common:mergeDebugJniLibFolders
+> Task :common:mergeDebugNativeLibs NO-SOURCE
+> Task :common:copyDebugJniLibsProjectOnly
+> Task :fakewallet:mergeV1DebugJniLibFolders
+> Task :walletlib:mergeDebugJniLibFolders
+> Task :walletlib:mergeDebugNativeLibs NO-SOURCE
+> Task :walletlib:copyDebugJniLibsProjectOnly
+> Task :fakewallet:mergeV1DebugNativeLibs NO-SOURCE
+> Task :fakewallet:stripV1DebugDebugSymbols NO-SOURCE
+> Task :fakewallet:processV1DebugResources
+> Task :fakewallet:validateSigningV1Debug
+> Task :fakewallet:writeV1DebugAppMetadata
+> Task :fakewallet:writeV1DebugSigningConfigVersions
+> Task :fakewallet:mergeExtDexV1Debug
+> Task :fakewallet:kspV1DebugKotlin
+
+> Task :fakewallet:compileV1DebugKotlin
+w: file:///home/runner/work/_temp/mwa/android/fakewallet/src/main/java/com/solana/mobilewalletadapter/fakewallet/data/Ed25519KeyRepository.kt:25:14 'fun fallbackToDestructiveMigration(): RoomDatabase.Builder<Ed25519KeyDatabase>' is deprecated. Replace by overloaded version with parameter to indicate if all tables should be dropped or not.
+w: file:///home/runner/work/_temp/mwa/android/fakewallet/src/main/java/com/solana/mobilewalletadapter/fakewallet/ui/authorizedapp/AuthorizeDappFragment.kt:66:76 'val cluster: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/_temp/mwa/android/fakewallet/src/main/java/com/solana/mobilewalletadapter/fakewallet/ui/sendtransaction/SendTransactionFragment.kt:45:76 'val cluster: String' is deprecated. Deprecated in Java.
+
+> Task :fakewallet:compileV1DebugJavaWithJavac
+> Task :fakewallet:dexBuilderV1Debug
+> Task :fakewallet:compressV1DebugJavaRes
+> Task :fakewallet:mergeProjectDexV1Debug
+> Task :fakewallet:mergeV1DebugJavaResource
+> Task :fakewallet:packageV1Debug
+> Task :fakewallet:createV1DebugApkListingFileRedirect
+> Task :fakewallet:assembleV1Debug
+
+[Incubating] Problems report is available at: file:///home/runner/work/_temp/mwa/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 43s
+75 actionable tasks: 75 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html

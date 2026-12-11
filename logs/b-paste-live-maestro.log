@@ -1,0 +1,55 @@
+07:34:44.442 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+07:34:44.446 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+07:34:44.447 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+07:34:44.447 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+07:34:45.085 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+07:34:45.091 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+07:34:45.091 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "${APP_ID}" with clear state RUNNING
+07:34:45.094 [ INFO] maestro.Maestro.clearAppState$lambda$9: Clearing app state xyz.tailrunner.app
+07:34:45.582 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app xyz.tailrunner.app
+07:34:45.582 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping xyz.tailrunner.app app during launch
+07:34:45.910 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "${APP_ID}" with clear state COMPLETED
+07:34:45.911 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when ".*isn't responding.*" is visible RUNNING
+07:34:53.070 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandSkipped: null
+07:34:53.071 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when ".*isn't responding.*" is visible SKIPPED
+07:34:53.071 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Paste a Solana address" is visible RUNNING
+07:34:53.223 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Paste a Solana address" is visible COMPLETED
+07:34:53.224 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Paste a Solana address" RUNNING
+07:34:53.355 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Paste a Solana address, hintText=Paste a Solana address, ignoreBoundsFiltering=false, resource-id=, clickable=true, bounds=[136,1457][829,1581], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.EditText, important-for-accessibility=true, error=}, children=[], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=136, y=1457, width=693, height=124))
+07:34:54.579 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:34:54.582 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (482, 1519) using hierarchy based logic for wait
+07:34:55.749 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:34:55.750 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Paste a Solana address" COMPLETED
+07:34:55.750 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Input text ${LIVE_ADDRESS} RUNNING
+07:34:55.759 [ INFO] maestro.Maestro.inputText: Inputting text: DpBBXsawkaF88YGeV38sLqQnMY7QPED77NVJ2JqdKLSs
+07:35:10.167 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Input text ${LIVE_ADDRESS} COMPLETED
+07:35:10.168 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot b-01-address-entered RUNNING
+07:35:10.170 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:35:10.171 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:35:10.634 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot b-01-address-entered COMPLETED
+07:35:10.634 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Press Enter key RUNNING
+07:35:10.635 [ INFO] maestro.Maestro.pressKey: Pressing key ENTER
+07:35:17.570 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Press Enter key COMPLETED
+07:35:17.570 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "at risk" is visible RUNNING
+07:35:17.751 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "at risk" is visible COMPLETED
+07:35:17.752 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+07:35:17.754 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+07:35:17.755 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:35:17.755 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:35:18.052 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:35:18.052 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:35:18.503 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+07:35:18.504 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "(?i)demo data" is not visible RUNNING
+07:35:19.296 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "(?i)demo data" is not visible COMPLETED
+07:35:19.297 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "(?i)tokens · .*" is visible RUNNING
+07:35:19.471 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "(?i)tokens · .*" is visible COMPLETED
+07:35:19.472 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot b-02-live-result RUNNING
+07:35:19.472 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:35:19.473 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:35:19.668 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot b-02-live-result COMPLETED
+07:35:19.670 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swiping in UP direction in 1200 ms RUNNING
+07:35:22.117 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swiping in UP direction in 1200 ms COMPLETED
+07:35:22.118 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot b-03-live-scrolled RUNNING
+07:35:22.118 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:35:22.119 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:35:22.354 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot b-03-live-scrolled COMPLETED

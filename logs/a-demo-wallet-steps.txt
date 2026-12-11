@@ -1,0 +1,32 @@
+07:33:40.051 Define variables COMPLETED
+07:33:41.139 Apply configuration COMPLETED
+07:33:41.847 Launch app "${APP_ID}" with clear state COMPLETED
+07:33:49.110 Run flow when ".*isn't responding.*" is visible SKIPPED
+07:33:49.246 Assert that ".*Try demo wallet.*" is visible COMPLETED
+07:33:49.761 Take screenshot a-01-home COMPLETED
+07:33:54.489 Tap on ".*Try demo wallet.*" COMPLETED
+07:33:55.966 Assert that "at risk" is visible COMPLETED
+07:33:56.195 Assert that "(?i)demo data" is visible COMPLETED
+07:33:57.376 Wait for animation to end COMPLETED
+07:33:57.564 Take screenshot a-02-result COMPLETED
+07:34:00.087 Swiping in UP direction in 1200 ms COMPLETED
+07:34:02.791 Swiping in UP direction in 1200 ms COMPLETED
+07:34:03.125 Take screenshot a-03-scrolled COMPLETED
+07:34:06.320 Swiping in DOWN direction in 800 ms COMPLETED
+07:34:10.642 Swiping in DOWN direction in 800 ms COMPLETED
+07:34:10.984 Scrolling DOWN until id: token-row-.* is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled COMPLETED
+07:34:15.293 Tap on id: token-row-.*, Index: 0 COMPLETED
+07:34:15.559 Assert that "(?i)findings" is visible COMPLETED
+07:34:16.357 Assert that "High risk.*" is visible COMPLETED
+07:34:17.089 Wait for animation to end COMPLETED
+07:34:17.398 Take screenshot a-04-danger-report COMPLETED
+07:34:20.492 Tap on "Switch to Traditional Chinese" COMPLETED
+07:34:20.658 Assert that "檢查結果" is visible COMPLETED
+07:34:20.878 Take screenshot a-05-report-zh COMPLETED
+07:34:23.740 Tap on "切換為英文" COMPLETED
+07:34:23.880 Assert that "(?i)findings" is visible COMPLETED
+07:34:26.686 Swiping in UP direction in 1500 ms COMPLETED
+07:34:26.929 Take screenshot a-06-report-scrolled COMPLETED
+07:34:27.936 Press back COMPLETED
+07:34:28.098 Assert that "at risk" is visible COMPLETED
+07:34:28.277 Take screenshot a-07-back-to-result COMPLETED

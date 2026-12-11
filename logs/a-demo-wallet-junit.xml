@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="49.684" timestamp="2026-12-11T07:33:39">
+    <testcase id="a-demo-wallet" name="a-demo-wallet" classname="a-demo-wallet" file=".maestro/e2e/a-demo-wallet.yaml" time="49.665" timestamp="2026-12-11T07:33:39" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

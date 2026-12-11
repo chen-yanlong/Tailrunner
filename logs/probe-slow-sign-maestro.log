@@ -1,0 +1,59 @@
+07:36:31.195 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+07:36:31.198 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+07:36:31.876 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+07:36:31.881 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+07:36:31.882 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "${APP_ID}" with clear state RUNNING
+07:36:31.885 [ INFO] maestro.Maestro.clearAppState$lambda$9: Clearing app state xyz.tailrunner.app
+07:36:32.327 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app xyz.tailrunner.app
+07:36:32.327 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping xyz.tailrunner.app app during launch
+07:36:32.470 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "${APP_ID}" with clear state COMPLETED
+07:36:32.471 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when ".*isn't responding.*" is visible RUNNING
+07:36:39.708 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandSkipped: null
+07:36:39.708 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when ".*isn't responding.*" is visible SKIPPED
+07:36:39.709 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Connect wallet" is visible RUNNING
+07:36:39.836 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Connect wallet" is visible COMPLETED
+07:36:39.837 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Connect wallet" RUNNING
+07:36:40.003 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Connect wallet, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[369,1085][711,1148], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=369, y=1085, width=342, height=63))
+07:36:41.220 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:36:41.224 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 1116) using hierarchy based logic for wait
+07:36:44.032 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:36:44.033 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Connect wallet" COMPLETED
+07:36:44.034 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: .*btn_authorize is visible RUNNING
+07:36:46.757 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: .*btn_authorize is visible COMPLETED
+07:36:46.758 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: .*btn_authorize RUNNING
+07:36:47.297 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=AUTHORIZE, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=com.solana.mobilewalletadapter.fakewallet:id/btn_authorize, clickable=true, bounds=[21,945][396,1073], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=21, y=945, width=375, height=128))
+07:36:48.167 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:36:48.168 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (208, 1009) using hierarchy based logic for wait
+07:36:53.663 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:36:53.663 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: .*btn_authorize COMPLETED
+07:36:53.663 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Sign proof of scan" is visible RUNNING
+07:36:53.813 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Sign proof of scan" is visible COMPLETED
+07:36:53.813 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Sign proof of scan" RUNNING
+07:36:53.957 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Sign proof of scan, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[110,1201][458,1264], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=110, y=1201, width=348, height=63))
+07:36:55.262 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:36:55.263 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (284, 1232) using hierarchy based logic for wait
+07:36:57.351 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:36:57.351 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Sign proof of scan" COMPLETED
+07:36:57.351 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: .*btn_authorize is visible RUNNING
+07:36:57.424 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: .*btn_authorize is visible COMPLETED
+07:36:57.424 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) "__pause__" is visible RUNNING
+07:37:12.532 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: "__pause__" is visible
+07:37:12.796 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:37:12.797 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:37:13.140 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) "__pause__" is visible WARNED
+07:37:13.141 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot p-01-before-slow-approve RUNNING
+07:37:13.142 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:37:13.142 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:37:13.276 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot p-01-before-slow-approve COMPLETED
+07:37:13.276 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: .*btn_authorize RUNNING
+07:37:13.394 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=AUTHORIZE, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=com.solana.mobilewalletadapter.fakewallet:id/btn_authorize, clickable=true, bounds=[21,600][396,728], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=21, y=600, width=375, height=128))
+07:37:14.259 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:37:14.260 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (208, 664) using hierarchy based logic for wait
+07:37:17.435 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:37:17.435 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: .*btn_authorize COMPLETED
+07:37:17.435 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*signature verified.*" is visible RUNNING
+07:37:17.573 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*signature verified.*" is visible COMPLETED
+07:37:17.573 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot p-02-slow-sign-verified RUNNING
+07:37:17.574 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:37:17.574 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:37:17.789 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot p-02-slow-sign-verified COMPLETED

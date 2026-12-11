@@ -1,0 +1,60 @@
+07:37:32.715 Define variables COMPLETED
+07:37:32.716 Define variables COMPLETED
+07:37:33.457 Apply configuration COMPLETED
+07:37:33.953 Launch app "${APP_ID}" with clear state COMPLETED
+07:37:41.172 Run flow when ".*isn't responding.*" is visible SKIPPED
+07:37:41.316 Assert that "Connect wallet" is visible COMPLETED
+07:37:42.175 Assert that (Optional) "${NEVER}" is visible WARNED
+07:37:45.706 Tap on "Connect wallet" COMPLETED
+07:37:48.802 Assert that id: .*btn_authorize is visible COMPLETED
+07:37:50.061 Assert that (Optional) "${NEVER}" is visible WARNED
+07:37:53.795 Tap on id: .*btn_authorize COMPLETED
+07:37:54.918 Assert that "Sign proof of scan" is visible COMPLETED
+07:37:56.918 Assert that (Optional) "${NEVER}" is visible WARNED
+07:37:57.756 Press back COMPLETED
+07:37:57.892 Assert that "(?i)connected" is visible COMPLETED
+07:37:59.881 Assert that (Optional) "${NEVER}" is visible WARNED
+07:38:00.067 Scrolling DOWN until ".*Try demo wallet.*" is visible with speed 40, visibility percentage 100%, timeout 10000 ms, wait to settle 500 ms, with centering disabled COMPLETED
+07:38:04.470 Tap on ".*Try demo wallet.*" COMPLETED
+07:38:05.545 Assert that "at risk" is visible COMPLETED
+07:38:08.167 Assert that (Optional) "${NEVER}" is visible WARNED
+07:38:11.186 Swiping in UP direction in 1500 ms COMPLETED
+07:38:14.339 Assert that (Optional) "${NEVER}" is visible WARNED
+07:38:18.151 Swiping in DOWN direction in 1200 ms COMPLETED
+07:38:18.306 Scrolling DOWN until id: token-row-.* is visible with speed 40, visibility percentage 100%, timeout 15000 ms, wait to settle 500 ms, with centering disabled COMPLETED
+07:38:21.441 Tap on id: token-row-.*, Index: 0 COMPLETED
+07:38:21.570 Assert that "(?i)findings" is visible COMPLETED
+07:38:25.094 Assert that (Optional) "${NEVER}" is visible WARNED
+07:38:28.187 Swiping in UP direction in 1800 ms COMPLETED
+07:38:31.918 Assert that (Optional) "${NEVER}" is visible WARNED
+07:38:34.428 Swiping in DOWN direction in 1200 ms COMPLETED
+07:38:36.830 Tap on "Switch to Traditional Chinese" COMPLETED
+07:38:36.943 Assert that "檢查結果" is visible COMPLETED
+07:38:40.520 Assert that (Optional) "${NEVER}" is visible WARNED
+07:38:42.894 Tap on "切換為英文" COMPLETED
+07:38:43.033 Assert that "(?i)findings" is visible COMPLETED
+07:38:45.105 Assert that (Optional) "${NEVER}" is visible WARNED
+07:38:46.053 Press back COMPLETED
+07:38:46.220 Assert that "at risk" is visible COMPLETED
+07:38:52.712 Scrolling DOWN until id: token-row-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v is visible with speed 40, visibility percentage 100%, timeout 20000 ms, wait to settle 500 ms, with centering disabled COMPLETED
+07:38:55.703 Tap on (Optional) id: token-row-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v COMPLETED
+07:38:59.821 Assert that (Optional) "${NEVER}" is visible WARNED
+07:39:01.082 Press back COMPLETED
+07:39:01.932 Press back COMPLETED
+07:39:02.041 Assert that "Scan my wallet" is visible COMPLETED
+07:39:04.719 Tap on "Scan my wallet" COMPLETED
+07:39:04.847 Assert that "Sign proof of scan" is visible COMPLETED
+07:39:06.773 Assert that (Optional) "${NEVER}" is visible WARNED
+07:39:11.232 Tap on "Sign proof of scan" COMPLETED
+07:39:11.300 Assert that id: .*btn_authorize is visible COMPLETED
+07:39:12.749 Assert that (Optional) "${NEVER}" is visible WARNED
+07:39:16.632 Tap on id: .*btn_authorize COMPLETED
+07:39:16.713 Assert that ".*signature verified.*" is visible COMPLETED
+07:39:20.094 Assert that (Optional) "${NEVER}" is visible WARNED
+07:39:20.997 Press back COMPLETED
+07:39:21.107 Assert that "Paste a Solana address" is visible COMPLETED
+07:39:25.790 Tap on "Paste a Solana address" COMPLETED
+07:39:36.682 Input text ${LIVE_ADDRESS} COMPLETED
+07:39:39.865 Press Enter key COMPLETED
+07:39:39.978 Assert that "at risk" is visible COMPLETED
+07:39:43.469 Assert that (Optional) "${NEVER}" is visible WARNED

@@ -1,0 +1,16 @@
+07:36:31.198 Define variables COMPLETED
+07:36:31.881 Apply configuration COMPLETED
+07:36:32.470 Launch app "${APP_ID}" with clear state COMPLETED
+07:36:39.708 Run flow when ".*isn't responding.*" is visible SKIPPED
+07:36:39.836 Assert that "Connect wallet" is visible COMPLETED
+07:36:44.033 Tap on "Connect wallet" COMPLETED
+07:36:46.757 Assert that id: .*btn_authorize is visible COMPLETED
+07:36:53.663 Tap on id: .*btn_authorize COMPLETED
+07:36:53.813 Assert that "Sign proof of scan" is visible COMPLETED
+07:36:57.351 Tap on "Sign proof of scan" COMPLETED
+07:36:57.424 Assert that id: .*btn_authorize is visible COMPLETED
+07:37:13.140 Assert that (Optional) "__pause__" is visible WARNED
+07:37:13.276 Take screenshot p-01-before-slow-approve COMPLETED
+07:37:17.435 Tap on id: .*btn_authorize COMPLETED
+07:37:17.573 Assert that ".*signature verified.*" is visible COMPLETED
+07:37:17.789 Take screenshot p-02-slow-sign-verified COMPLETED

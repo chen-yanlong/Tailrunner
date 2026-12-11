@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="39.864" timestamp="2026-12-11T07:35:36">
+    <testcase id="c-mwa-fakewallet" name="c-mwa-fakewallet" classname="c-mwa-fakewallet" file=".maestro/e2e/c-mwa-fakewallet.yaml" time="39.85" timestamp="2026-12-11T07:35:36" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

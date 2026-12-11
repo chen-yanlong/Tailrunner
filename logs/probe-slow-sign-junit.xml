@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="47.261" timestamp="2026-12-11T07:36:30">
+    <testcase id="probe-slow-sign" name="probe-slow-sign" classname="probe-slow-sign" file=".maestro/probe/slow-sign.yaml" time="47.247" timestamp="2026-12-11T07:36:30" status="SUCCESS"/>
+  </testsuite>
+</testsuites>

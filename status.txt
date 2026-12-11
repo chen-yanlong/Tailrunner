@@ -1,0 +1,5 @@
+a-demo-wallet PASS 62s 
+b-paste-live PASS 47s 
+c-mwa-fakewallet PASS 48s 
+probe-slow-sign PASS 55s (informational)
+demo-cut PASS 139s 

@@ -1,0 +1,17 @@
+07:34:44.446 Define variables COMPLETED
+07:34:44.447 Define variables COMPLETED
+07:34:45.091 Apply configuration COMPLETED
+07:34:45.910 Launch app "${APP_ID}" with clear state COMPLETED
+07:34:53.071 Run flow when ".*isn't responding.*" is visible SKIPPED
+07:34:53.223 Assert that "Paste a Solana address" is visible COMPLETED
+07:34:55.750 Tap on "Paste a Solana address" COMPLETED
+07:35:10.167 Input text ${LIVE_ADDRESS} COMPLETED
+07:35:10.634 Take screenshot b-01-address-entered COMPLETED
+07:35:17.570 Press Enter key COMPLETED
+07:35:17.751 Assert that "at risk" is visible COMPLETED
+07:35:18.503 Wait for animation to end COMPLETED
+07:35:19.296 Assert that "(?i)demo data" is not visible COMPLETED
+07:35:19.471 Assert that "(?i)tokens · .*" is visible COMPLETED
+07:35:19.668 Take screenshot b-02-live-result COMPLETED
+07:35:22.117 Swiping in UP direction in 1200 ms COMPLETED
+07:35:22.354 Take screenshot b-03-live-scrolled COMPLETED

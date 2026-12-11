@@ -1,0 +1,239 @@
+07:37:32.712 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+07:37:32.715 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+07:37:32.715 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+07:37:32.716 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+07:37:33.447 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+07:37:33.457 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+07:37:33.457 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "${APP_ID}" with clear state RUNNING
+07:37:33.464 [ INFO] maestro.Maestro.clearAppState$lambda$9: Clearing app state xyz.tailrunner.app
+07:37:33.886 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app xyz.tailrunner.app
+07:37:33.886 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping xyz.tailrunner.app app during launch
+07:37:33.953 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "${APP_ID}" with clear state COMPLETED
+07:37:33.954 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when ".*isn't responding.*" is visible RUNNING
+07:37:41.172 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandSkipped: null
+07:37:41.172 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when ".*isn't responding.*" is visible SKIPPED
+07:37:41.173 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Connect wallet" is visible RUNNING
+07:37:41.316 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Connect wallet" is visible COMPLETED
+07:37:41.316 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) "${NEVER}" is visible RUNNING
+07:37:41.628 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: "__pause__" is visible
+07:37:41.843 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:37:41.844 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:37:42.175 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) "${NEVER}" is visible WARNED
+07:37:42.176 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Connect wallet" RUNNING
+07:37:42.321 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Connect wallet, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[369,1085][711,1148], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=369, y=1085, width=342, height=63))
+07:37:43.601 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:37:43.604 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 1116) using hierarchy based logic for wait
+07:37:45.705 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:37:45.706 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Connect wallet" COMPLETED
+07:37:45.706 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: .*btn_authorize is visible RUNNING
+07:37:48.802 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: .*btn_authorize is visible COMPLETED
+07:37:48.802 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) "${NEVER}" is visible RUNNING
+07:37:49.709 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: "__pause__" is visible
+07:37:49.813 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:37:49.816 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:37:50.061 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) "${NEVER}" is visible WARNED
+07:37:50.061 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: .*btn_authorize RUNNING
+07:37:50.196 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=AUTHORIZE, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=com.solana.mobilewalletadapter.fakewallet:id/btn_authorize, clickable=true, bounds=[21,945][396,1073], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=21, y=945, width=375, height=128))
+07:37:51.048 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:37:51.049 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (208, 1009) using hierarchy based logic for wait
+07:37:53.794 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:37:53.795 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: .*btn_authorize COMPLETED
+07:37:53.796 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Sign proof of scan" is visible RUNNING
+07:37:54.918 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Sign proof of scan" is visible COMPLETED
+07:37:54.919 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) "${NEVER}" is visible RUNNING
+07:37:56.190 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: "__pause__" is visible
+07:37:56.697 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:37:56.698 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:37:56.918 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) "${NEVER}" is visible WARNED
+07:37:56.918 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Press back RUNNING
+07:37:56.919 [ INFO] maestro.Maestro.backPress: Pressing back
+07:37:57.756 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Press back COMPLETED
+07:37:57.756 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "(?i)connected" is visible RUNNING
+07:37:57.892 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "(?i)connected" is visible COMPLETED
+07:37:57.893 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) "${NEVER}" is visible RUNNING
+07:37:59.520 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: "__pause__" is visible
+07:37:59.637 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:37:59.637 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:37:59.881 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) "${NEVER}" is visible WARNED
+07:37:59.882 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Scrolling DOWN until ".*Try demo wallet.*" is visible with speed 40, visibility percentage 100%, timeout 10000 ms, wait to settle 500 ms, with centering disabled RUNNING
+07:38:00.055 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Scrolling try count: 0, DeviceWidth: 1080, DeviceWidth: 2400
+07:38:00.056 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Element bounds: Bounds(x=325, y=1960, width=429, height=63)
+07:38:00.057 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Visibility Percent: 1.0
+07:38:00.067 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Command centerElement: ScrollUntilVisibleCommand(selector=ElementSelector(textRegex=.*Try demo wallet.*, idRegex=null, size=null, below=null, above=null, leftOf=null, rightOf=null, containsChild=null, containsDescendants=null, traits=null, index=null, enabled=null, optional=false, selected=null, checked=null, focused=null, childOf=null, css=null), direction=DOWN, scrollDuration=601, visibilityPercentage=100, timeout=10000, waitToSettleTimeoutMs=500, centerElement=false, originalSpeedValue=40, label=null, optional=false).centerElement
+07:38:00.067 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: visibilityPercentageNormalized: 1.0
+07:38:00.067 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Scrolling DOWN until ".*Try demo wallet.*" is visible with speed 40, visibility percentage 100%, timeout 10000 ms, wait to settle 500 ms, with centering disabled COMPLETED
+07:38:00.067 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on ".*Try demo wallet.*" RUNNING
+07:38:00.198 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=⚡ Try demo wallet, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[325,1960][754,2023], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=325, y=1960, width=429, height=63))
+07:38:01.712 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:38:01.713 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (539, 1991) using hierarchy based logic for wait
+07:38:04.470 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:38:04.470 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on ".*Try demo wallet.*" COMPLETED
+07:38:04.471 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "at risk" is visible RUNNING
+07:38:05.545 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "at risk" is visible COMPLETED
+07:38:05.545 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) "${NEVER}" is visible RUNNING
+07:38:07.835 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: "__pause__" is visible
+07:38:07.952 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:38:07.952 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:38:08.167 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) "${NEVER}" is visible WARNED
+07:38:08.169 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swiping in UP direction in 1500 ms RUNNING
+07:38:11.186 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swiping in UP direction in 1500 ms COMPLETED
+07:38:11.186 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) "${NEVER}" is visible RUNNING
+07:38:14.023 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: "__pause__" is visible
+07:38:14.144 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:38:14.145 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:38:14.339 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) "${NEVER}" is visible WARNED
+07:38:14.340 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swiping in DOWN direction in 1200 ms RUNNING
+07:38:18.151 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swiping in DOWN direction in 1200 ms COMPLETED
+07:38:18.151 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Scrolling DOWN until id: token-row-.* is visible with speed 40, visibility percentage 100%, timeout 15000 ms, wait to settle 500 ms, with centering disabled RUNNING
+07:38:18.306 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Scrolling try count: 0, DeviceWidth: 1080, DeviceWidth: 2400
+07:38:18.306 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Element bounds: Bounds(x=42, y=2288, width=996, height=49)
+07:38:18.306 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Visibility Percent: 1.0
+07:38:18.306 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Command centerElement: ScrollUntilVisibleCommand(selector=ElementSelector(textRegex=null, idRegex=token-row-.*, size=null, below=null, above=null, leftOf=null, rightOf=null, containsChild=null, containsDescendants=null, traits=null, index=null, enabled=null, optional=false, selected=null, checked=null, focused=null, childOf=null, css=null), direction=DOWN, scrollDuration=601, visibilityPercentage=100, timeout=15000, waitToSettleTimeoutMs=500, centerElement=false, originalSpeedValue=40, label=null, optional=false).centerElement
+07:38:18.306 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: visibilityPercentageNormalized: 1.0
+07:38:18.306 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Scrolling DOWN until id: token-row-.* is visible with speed 40, visibility percentage 100%, timeout 15000 ms, wait to settle 500 ms, with centering disabled COMPLETED
+07:38:18.307 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: token-row-.*, Index: 0 RUNNING
+07:38:18.459 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=RUGCAT, DANGER, Honeypot, hintText=, ignoreBoundsFiltering=false, resource-id=token-row-24oK2NURAu1um94aowGNKn3581xZkYQCRiX5HpQbSmfT, clickable=true, bounds=[42,2288][1038,2337], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[45,2291][53,2337], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=RUGCAT, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[218,2322][388,2337], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[706,2322][949,2337], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=DANGER 0, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[761,2332][926,2337], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=42, y=2288, width=996, height=49))
+07:38:19.735 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:38:19.736 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 2312) using hierarchy based logic for wait
+07:38:21.441 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:38:21.441 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: token-row-.*, Index: 0 COMPLETED
+07:38:21.441 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "(?i)findings" is visible RUNNING
+07:38:21.570 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "(?i)findings" is visible COMPLETED
+07:38:21.571 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) "${NEVER}" is visible RUNNING
+07:38:24.736 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: "__pause__" is visible
+07:38:24.860 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:38:24.861 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:38:25.094 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) "${NEVER}" is visible WARNED
+07:38:25.095 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swiping in UP direction in 1800 ms RUNNING
+07:38:28.187 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swiping in UP direction in 1800 ms COMPLETED
+07:38:28.187 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) "${NEVER}" is visible RUNNING
+07:38:31.578 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: "__pause__" is visible
+07:38:31.741 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:38:31.742 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:38:31.918 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) "${NEVER}" is visible WARNED
+07:38:31.918 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swiping in DOWN direction in 1200 ms RUNNING
+07:38:34.428 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swiping in DOWN direction in 1200 ms COMPLETED
+07:38:34.428 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Switch to Traditional Chinese" RUNNING
+07:38:34.559 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Switch to Traditional Chinese, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=true, bounds=[863,154][1038,249], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=中, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[891,181][924,221], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=/, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[935,181][956,221], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=EN, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[966,181][1008,221], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=863, y=154, width=175, height=95))
+07:38:35.827 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:38:35.828 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (950, 201) using hierarchy based logic for wait
+07:38:36.829 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:38:36.830 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Switch to Traditional Chinese" COMPLETED
+07:38:36.830 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "檢查結果" is visible RUNNING
+07:38:36.943 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "檢查結果" is visible COMPLETED
+07:38:36.943 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) "${NEVER}" is visible RUNNING
+07:38:40.162 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: "__pause__" is visible
+07:38:40.290 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:38:40.290 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:38:40.520 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) "${NEVER}" is visible WARNED
+07:38:40.520 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "切換為英文" RUNNING
+07:38:40.686 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=切換為英文, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=true, bounds=[863,154][1038,249], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=中, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[891,181][924,221], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=/, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[935,181][956,221], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=EN, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[966,181][1008,221], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=863, y=154, width=175, height=95))
+07:38:41.965 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:38:41.966 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (950, 201) using hierarchy based logic for wait
+07:38:42.893 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:38:42.894 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "切換為英文" COMPLETED
+07:38:42.894 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "(?i)findings" is visible RUNNING
+07:38:43.033 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "(?i)findings" is visible COMPLETED
+07:38:43.034 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) "${NEVER}" is visible RUNNING
+07:38:44.762 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: "__pause__" is visible
+07:38:44.875 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:38:44.876 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:38:45.105 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) "${NEVER}" is visible WARNED
+07:38:45.105 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Press back RUNNING
+07:38:45.105 [ INFO] maestro.Maestro.backPress: Pressing back
+07:38:46.053 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Press back COMPLETED
+07:38:46.054 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "at risk" is visible RUNNING
+07:38:46.220 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "at risk" is visible COMPLETED
+07:38:46.220 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Scrolling DOWN until id: token-row-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v is visible with speed 40, visibility percentage 100%, timeout 20000 ms, wait to settle 500 ms, with centering disabled RUNNING
+07:38:47.375 [ WARN] maestro.orchestra.Orchestra.scrollUntilVisible: Error: maestro.MaestroException$ElementNotFound: Element not found: Id matching regex: token-row-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+07:38:47.416 [ INFO] maestro.Maestro.swipeFromCenter: Swiping UP from center
+07:38:50.302 [ WARN] maestro.orchestra.Orchestra.scrollUntilVisible: Error: maestro.MaestroException$ElementNotFound: Element not found: Id matching regex: token-row-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+07:38:50.343 [ INFO] maestro.Maestro.swipeFromCenter: Swiping UP from center
+07:38:52.712 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Scrolling try count: 0, DeviceWidth: 1080, DeviceWidth: 2400
+07:38:52.712 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Element bounds: Bounds(x=42, y=1662, width=996, height=242)
+07:38:52.712 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Visibility Percent: 1.0
+07:38:52.712 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Command centerElement: ScrollUntilVisibleCommand(selector=ElementSelector(textRegex=null, idRegex=token-row-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v, size=null, below=null, above=null, leftOf=null, rightOf=null, containsChild=null, containsDescendants=null, traits=null, index=null, enabled=null, optional=false, selected=null, checked=null, focused=null, childOf=null, css=null), direction=DOWN, scrollDuration=601, visibilityPercentage=100, timeout=20000, waitToSettleTimeoutMs=500, centerElement=false, originalSpeedValue=40, label=null, optional=true).centerElement
+07:38:52.712 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: visibilityPercentageNormalized: 1.0
+07:38:52.712 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Scrolling DOWN until id: token-row-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v is visible with speed 40, visibility percentage 100%, timeout 20000 ms, wait to settle 500 ms, with centering disabled COMPLETED
+07:38:52.712 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on (Optional) id: token-row-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v RUNNING
+07:38:52.813 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=USDC, SAFE, Concentrated, hintText=, ignoreBoundsFiltering=false, resource-id=token-row-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v, clickable=true, bounds=[42,1662][1038,1904], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[45,1665][53,1902], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[81,1731][186,1836], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[89,1739][179,1828], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.ImageView, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=USDC, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[218,1696][335,1759], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[727,1696][949,1757], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[751,1719][767,1734], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=SAFE 90, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[782,1706][926,1746], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=850.25 · $850.25, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[218,1766][951,1811], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=›, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[980,1756][1003,1809], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=▲ Concentrated, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[218,1819][951,1869], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=42, y=1662, width=996, height=242))
+07:38:54.090 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:38:54.091 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 1783) using hierarchy based logic for wait
+07:38:55.702 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:38:55.703 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on (Optional) id: token-row-EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v COMPLETED
+07:38:55.703 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) "${NEVER}" is visible RUNNING
+07:38:59.482 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: "__pause__" is visible
+07:38:59.597 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:38:59.597 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:38:59.821 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) "${NEVER}" is visible WARNED
+07:38:59.821 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Press back RUNNING
+07:38:59.821 [ INFO] maestro.Maestro.backPress: Pressing back
+07:39:01.082 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Press back COMPLETED
+07:39:01.083 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Press back RUNNING
+07:39:01.083 [ INFO] maestro.Maestro.backPress: Pressing back
+07:39:01.932 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Press back COMPLETED
+07:39:01.933 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Scan my wallet" is visible RUNNING
+07:39:02.041 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Scan my wallet" is visible COMPLETED
+07:39:02.041 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Scan my wallet" RUNNING
+07:39:02.151 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Scan my wallet, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[369,1169][711,1232], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=369, y=1169, width=342, height=63))
+07:39:03.529 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:39:03.530 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 1200) using hierarchy based logic for wait
+07:39:04.719 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:39:04.719 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Scan my wallet" COMPLETED
+07:39:04.719 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Sign proof of scan" is visible RUNNING
+07:39:04.847 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Sign proof of scan" is visible COMPLETED
+07:39:04.847 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) "${NEVER}" is visible RUNNING
+07:39:06.467 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: "__pause__" is visible
+07:39:06.591 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:39:06.592 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:39:06.773 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) "${NEVER}" is visible WARNED
+07:39:06.773 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Sign proof of scan" RUNNING
+07:39:06.901 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=Sign proof of scan, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[110,1201][458,1264], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=110, y=1201, width=348, height=63))
+07:39:08.133 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:39:08.134 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (284, 1232) using hierarchy based logic for wait
+07:39:11.232 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:39:11.232 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Sign proof of scan" COMPLETED
+07:39:11.232 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: .*btn_authorize is visible RUNNING
+07:39:11.300 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: .*btn_authorize is visible COMPLETED
+07:39:11.300 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) "${NEVER}" is visible RUNNING
+07:39:12.440 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: "__pause__" is visible
+07:39:12.545 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:39:12.546 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:39:12.749 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) "${NEVER}" is visible WARNED
+07:39:12.749 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: .*btn_authorize RUNNING
+07:39:12.819 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=AUTHORIZE, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=com.solana.mobilewalletadapter.fakewallet:id/btn_authorize, clickable=true, bounds=[21,600][396,728], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=21, y=600, width=375, height=128))
+07:39:13.672 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:39:13.672 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (208, 664) using hierarchy based logic for wait
+07:39:16.632 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:39:16.632 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: .*btn_authorize COMPLETED
+07:39:16.632 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*signature verified.*" is visible RUNNING
+07:39:16.713 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*signature verified.*" is visible COMPLETED
+07:39:16.713 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) "${NEVER}" is visible RUNNING
+07:39:19.843 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: "__pause__" is visible
+07:39:19.922 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:39:19.922 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:39:20.094 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) "${NEVER}" is visible WARNED
+07:39:20.094 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Press back RUNNING
+07:39:20.094 [ INFO] maestro.Maestro.backPress: Pressing back
+07:39:20.997 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Press back COMPLETED
+07:39:20.997 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "Paste a Solana address" is visible RUNNING
+07:39:21.107 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "Paste a Solana address" is visible COMPLETED
+07:39:21.107 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on "Paste a Solana address" RUNNING
+07:39:21.221 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Paste a Solana address, hintText=Paste a Solana address, ignoreBoundsFiltering=false, resource-id=, clickable=true, bounds=[136,1607][829,1731], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.EditText, important-for-accessibility=true, error=}, children=[], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=136, y=1607, width=693, height=124))
+07:39:22.680 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:39:22.681 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (482, 1669) using hierarchy based logic for wait
+07:39:25.790 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:39:25.790 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on "Paste a Solana address" COMPLETED
+07:39:25.791 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Input text ${LIVE_ADDRESS} RUNNING
+07:39:25.795 [ INFO] maestro.Maestro.inputText: Inputting text: DpBBXsawkaF88YGeV38sLqQnMY7QPED77NVJ2JqdKLSs
+07:39:36.682 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Input text ${LIVE_ADDRESS} COMPLETED
+07:39:36.682 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Press Enter key RUNNING
+07:39:36.683 [ INFO] maestro.Maestro.pressKey: Pressing key ENTER
+07:39:39.865 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Press Enter key COMPLETED
+07:39:39.865 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "at risk" is visible RUNNING
+07:39:39.978 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "at risk" is visible COMPLETED
+07:39:39.978 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) "${NEVER}" is visible RUNNING
+07:39:43.136 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: "__pause__" is visible
+07:39:43.293 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:39:43.293 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:39:43.469 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) "${NEVER}" is visible WARNED
